@@ -1,0 +1,67 @@
+# Drop-in workflow: run the refute panel on every PR's diff and comment the kill-shots.
+# Requires a repo secret OPENROUTER_API_KEY (Settings → Secrets → Actions).
+name: refute
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  refute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install refute
+        run: npm install -g @dr-inker/refute@^0.1
+
+      - name: Run the panel on the PR diff
+        id: panel
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          BASE_REF: ${{ github.base_ref }}
+          # REFUTE_MODEL: anthropic/claude-sonnet-4.6
+        run: |
+          # BASE_REF via env (never interpolate ${{ }} straight into a shell command)
+          git diff "origin/${BASE_REF}...HEAD" > pr.diff
+          set +e
+          refute --pr pr.diff --json --no-color > refute.json
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          set -e
+          cat refute.json
+
+      - name: Comment the verdict
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let results = [];
+            try { results = JSON.parse(fs.readFileSync('refute.json', 'utf8')); } catch (e) {}
+            const icon = { refuted: '❌', survived: '✅', inconclusive: '⚠️' };
+            const lines = ['## 🔎 refute — adversarial panel', ''];
+            for (const r of results) {
+              lines.push(`${icon[r.outcome] || '•'} **${r.outcome.toUpperCase()}** — ${r.target.label}  _(${r.refutedVotes}/${r.validVotes} refuted, score ${r.score})_`);
+              if (r.killShot) lines.push(`> **kill shot:** ${r.killShot}`);
+              lines.push('');
+            }
+            if (!results.length) lines.push('_panel produced no result (check the OPENROUTER_API_KEY secret)._');
+            const body = lines.join('\n');
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+      - name: Fail if refuted
+        if: steps.panel.outputs.code == '1'
+        run: |
+          echo "::error::refute panel refuted part of this PR — see the comment."
+          exit 1

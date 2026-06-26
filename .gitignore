@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+coverage/
+.DS_Store
+eval/results/
+
+# internal build log — not for the public repo
+REPORT.md

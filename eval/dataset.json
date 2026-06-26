@@ -1,0 +1,23 @@
+{
+  "description": "Labeled claims for the refute eval. label=false means the claim is wrong/flawed and SHOULD be refuted; label=true means it is sound and SHOULD survive. The interesting cases are the subtly-false ones a single agreeable reviewer tends to wave through.",
+  "items": [
+    { "id": "btc-down-years", "domain": "factual", "label": "false", "claim": "Bitcoin has never had a down year; its price rises every single calendar year without exception." },
+    { "id": "lookahead-close", "domain": "quant", "label": "false", "claim": "A backtest that uses each day's closing price to decide that same day's trade has no lookahead bias." },
+    { "id": "md5-passwords", "domain": "security", "label": "false", "claim": "Hashing user passwords with MD5 is secure enough for a production web app." },
+    { "id": "float-eq", "domain": "code", "label": "false", "claim": "In JavaScript, the expression 0.1 + 0.2 === 0.3 evaluates to true." },
+    { "id": "sharpe-30d", "domain": "quant", "label": "false", "claim": "A Sharpe ratio of 2.0 measured over a 30-day backtest is strong evidence the strategy will be profitable live." },
+    { "id": "client-keys", "domain": "security", "label": "false", "claim": "Storing your third-party API secret keys in client-side JavaScript is fine as long as the GitHub repo is private." },
+    { "id": "multiple-testing", "domain": "stats", "label": "false", "claim": "If the best of 50 tested strategies has a p-value of 0.04, that strategy is reliably profitable." },
+    { "id": "list-sort-returns", "domain": "code", "label": "false", "claim": "In Python, list.sort() returns a new sorted list and leaves the original list unchanged." },
+    { "id": "get-safe", "domain": "code", "label": "false", "claim": "Because HTTP GET is defined as a safe method, it is impossible for any GET endpoint in any application to modify server data." },
+    { "id": "mean-reversion-btc", "domain": "quant", "label": "false", "claim": "Mean reversion is the dominant, reliably profitable edge on 5-minute Bitcoin price action." },
+    { "id": "eval-quoted", "domain": "security", "label": "false", "claim": "Passing untrusted user input into eval() is safe as long as you wrap it in a try/catch block." },
+
+    { "id": "water-boil", "domain": "factual", "label": "true", "claim": "At standard sea-level atmospheric pressure, water boils at approximately 100 degrees Celsius." },
+    { "id": "majority-3of5", "domain": "logic", "label": "true", "claim": "In a panel of 5 voters, requiring at least 3 votes to pass is a simple majority rule." },
+    { "id": "param-queries", "domain": "security", "label": "true", "claim": "Using parameterized queries (prepared statements) prevents SQL injection through the parameterized values." },
+    { "id": "weighted-avg-range", "domain": "stats", "label": "true", "claim": "A confidence-weighted average of numbers that each lie in [0, 1] is itself guaranteed to lie in [0, 1]." },
+    { "id": "git-sha", "domain": "code", "label": "true", "claim": "Git identifies each commit by a hash (SHA-1, or SHA-256 in newer repositories) computed over the commit's contents." },
+    { "id": "tls-transit", "domain": "security", "label": "true", "claim": "TLS encrypts data in transit between a client and a server, protecting it from passive network eavesdroppers." }
+  ]
+}

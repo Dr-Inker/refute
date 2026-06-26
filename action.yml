@@ -1,0 +1,40 @@
+name: 'refute'
+description: 'Adversarial verification panel — N independent skeptics try to refute your PR diff before it merges.'
+branding:
+  icon: 'eye'
+  color: 'red'
+
+inputs:
+  openrouter-api-key:
+    description: 'OpenRouter API key (store as a repo secret).'
+    required: true
+  refuters:
+    description: 'Number of refuters on the panel.'
+    required: false
+    default: '5'
+  model:
+    description: 'OpenRouter model id.'
+    required: false
+    default: 'anthropic/claude-sonnet-4.6'
+  fail-on-refuted:
+    description: 'Fail the check (non-zero exit) when the panel refutes.'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - shell: bash
+      run: npm install -g @dr-inker/refute@^0.1
+    - shell: bash
+      env:
+        OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
+        REFUTE_MODEL: ${{ inputs.model }}
+        BASE_REF: ${{ github.base_ref }}
+        REFUTERS: ${{ inputs.refuters }}
+        FAIL: ${{ inputs.fail-on-refuted }}
+      run: |
+        git diff "origin/${BASE_REF}...HEAD" > pr.diff
+        flags=(--pr pr.diff -n "${REFUTERS}")
+        if [ "$FAIL" != "true" ]; then flags+=(--no-fail); fi
+        refute "${flags[@]}"

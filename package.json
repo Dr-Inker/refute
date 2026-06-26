@@ -1,0 +1,43 @@
+{
+  "name": "@dr-inker/refute",
+  "version": "0.1.0",
+  "description": "An adversarial verification panel: spawn independent skeptic agents that try to REFUTE a claim, a PR diff, or a finding — and only let it through if the panel can't.",
+  "type": "module",
+  "bin": {
+    "refute": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eval": "tsx eval/run-eval.ts",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "llm", "agents", "multi-agent", "verification", "adversarial", "code-review",
+    "fact-checking", "ai", "openrouter", "anthropic", "claude", "ci"
+  ],
+  "author": "Sam (Dr. Inker) <dr.inker@drinkerlabs.info>",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
