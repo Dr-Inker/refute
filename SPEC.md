@@ -20,26 +20,40 @@ fails to land a blow. This is the discipline behind catching plausible-but-wrong
 
 ## Verdict model (per refuter)
 ```json
-{ "refuted": true, "confidence": 0.0-1.0, "reasoning": "…", "killShot": "the single strongest concrete objection" }
+{ "severity": "fatal|major|minor|none", "refuted": true, "confidence": 0.0-1.0, "reasoning": "…", "killShot": "the single strongest concrete objection" }
 ```
+`severity` is the authoritative field: `refuted` is DERIVED as `severity ∈ {fatal, major}` — a
+"minor" nitpick never counts as a refutation, whatever the model's loose `refuted` bool says.
+If a model omits `severity`, the fallback derives at most `major` (never `fatal`) from the
+refuted hint, so a sloppy response can't trip the fatal-override below.
 
 ## Aggregation (pure, deterministic — `src/aggregate.ts`)
 - valid votes = verdicts without an error.
-- `refuted` when `refutedVotes >= threshold`; default threshold = majority of valid votes.
-- `score` = confidence-weighted mean of refuted votes (0..1).
-- `killShot` = highest-confidence refuted verdict's killShot.
-- 0 valid votes → `inconclusive`.
+- **quorum**: a majority of the *dispatched* panel must return valid votes, else `inconclusive`
+  (4 errors out of 5 must not leave one refuter deciding alone).
+- **fatal-override**: one valid `fatal` verdict with confidence ≥ 0.6 refutes outright — a
+  lens-specific decisive flaw (e.g. only the security lens spots the injection) needs no majority.
+- otherwise `refuted` when `refutedVotes >= threshold`; default threshold = majority of valid
+  votes; explicit thresholds below 1 are invalid and fall back to the majority rule.
+- `score` = confidence-weighted mean over valid votes of (refuted ? confidence : 0), 0..1.
+- `killShot` = the highest-severity refuted verdict's killShot, ties broken by confidence.
 
-## Skeptic prior
-When a refuter is genuinely uncertain it defaults to `refuted=true` (configurable). Verification
-should be biased toward catching problems, not toward letting them pass.
+## Skeptic prior (tone, not thumb-on-scale)
+`skepticPrior` (default on) sets the refuter's *search* posture: assume a flaw may be hiding and
+dig for it. It does NOT bias the verdict — the severity rubric ("incomplete ≠ wrong"; only
+fatal/major refute) governs the vote either way. The eval showed why: an actual lean-refuted
+prior over-flags sound claims (100% false-alarm rate in v1 before severity gating).
 
 ## Interfaces
 - **Library:** `import { runPanel, claimTarget, OpenRouterClient, LENSES } from '@dr-inker/refute'`.
 - **CLI:** `refute "<claim>"`, `refute --pr <file|->`, `refute --findings <file.json>`.
-  - flags: `-n/--refuters`, `--lenses a,b`, `-m/--model`, `--threshold`, `--concurrency`,
+  - flags: `-n/--refuters` (capped at the 6-lens catalog — duplicate lenses would double-count
+    a vote), `--lenses a,b`, `-m/--model`, `--models a,b,c` (heterogeneous panel: refuters
+    round-robin across models; each verdict records its model), `--threshold`, `--concurrency`,
+    `--max-diff-bytes` (`--pr` diffs are lockfile-filtered + truncated on file boundaries),
     `--no-skeptic-prior`, `--json`, `--no-fail` (don't exit non-zero on refuted).
-  - exit code 1 when anything is refuted → CI/GitHub-Action friendly.
+  - exit codes: `0` survived · `1` refuted · `2` panel could not run (missing key, usage error,
+    below quorum). A non-result must never look like a refutation or a pass.
 - **GitHub Action:** runs `refute --pr` on the PR diff and comments the kill-shots.
 
 ## Provider

@@ -1,6 +1,6 @@
 {
   "name": "@dr-inker/refute",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An adversarial verification panel: spawn independent skeptic agents that try to REFUTE a claim, a PR diff, or a finding — and only let it through if the panel can't.",
   "type": "module",
   "bin": {
@@ -14,7 +14,10 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
+  "repository": { "type": "git", "url": "git+https://github.com/Dr-Inker/refute.git" },
+  "homepage": "https://github.com/Dr-Inker/refute#readme",
+  "bugs": { "url": "https://github.com/Dr-Inker/refute/issues" },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsx src/cli.ts",
