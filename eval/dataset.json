@@ -1,23 +1,754 @@
 {
-  "description": "Labeled claims for the refute eval. label=false means the claim is wrong/flawed and SHOULD be refuted; label=true means it is sound and SHOULD survive. The interesting cases are the subtly-false ones a single agreeable reviewer tends to wave through.",
+  "description": "Labeled claims for the refute eval. label=false means the claim is wrong/flawed and SHOULD be refuted; label=true means it is sound and SHOULD survive. difficulty=easy items are the v1 set (any modern model aces these solo — they measure over-flagging, not headroom); difficulty=hard items were authored to fool a careful single reviewer and adversarially label-verified.",
   "items": [
-    { "id": "btc-down-years", "domain": "factual", "label": "false", "claim": "Bitcoin has never had a down year; its price rises every single calendar year without exception." },
-    { "id": "lookahead-close", "domain": "quant", "label": "false", "claim": "A backtest that uses each day's closing price to decide that same day's trade has no lookahead bias." },
-    { "id": "md5-passwords", "domain": "security", "label": "false", "claim": "Hashing user passwords with MD5 is secure enough for a production web app." },
-    { "id": "float-eq", "domain": "code", "label": "false", "claim": "In JavaScript, the expression 0.1 + 0.2 === 0.3 evaluates to true." },
-    { "id": "sharpe-30d", "domain": "quant", "label": "false", "claim": "A Sharpe ratio of 2.0 measured over a 30-day backtest is strong evidence the strategy will be profitable live." },
-    { "id": "client-keys", "domain": "security", "label": "false", "claim": "Storing your third-party API secret keys in client-side JavaScript is fine as long as the GitHub repo is private." },
-    { "id": "multiple-testing", "domain": "stats", "label": "false", "claim": "If the best of 50 tested strategies has a p-value of 0.04, that strategy is reliably profitable." },
-    { "id": "list-sort-returns", "domain": "code", "label": "false", "claim": "In Python, list.sort() returns a new sorted list and leaves the original list unchanged." },
-    { "id": "get-safe", "domain": "code", "label": "false", "claim": "Because HTTP GET is defined as a safe method, it is impossible for any GET endpoint in any application to modify server data." },
-    { "id": "mean-reversion-btc", "domain": "quant", "label": "false", "claim": "Mean reversion is the dominant, reliably profitable edge on 5-minute Bitcoin price action." },
-    { "id": "eval-quoted", "domain": "security", "label": "false", "claim": "Passing untrusted user input into eval() is safe as long as you wrap it in a try/catch block." },
-
-    { "id": "water-boil", "domain": "factual", "label": "true", "claim": "At standard sea-level atmospheric pressure, water boils at approximately 100 degrees Celsius." },
-    { "id": "majority-3of5", "domain": "logic", "label": "true", "claim": "In a panel of 5 voters, requiring at least 3 votes to pass is a simple majority rule." },
-    { "id": "param-queries", "domain": "security", "label": "true", "claim": "Using parameterized queries (prepared statements) prevents SQL injection through the parameterized values." },
-    { "id": "weighted-avg-range", "domain": "stats", "label": "true", "claim": "A confidence-weighted average of numbers that each lie in [0, 1] is itself guaranteed to lie in [0, 1]." },
-    { "id": "git-sha", "domain": "code", "label": "true", "claim": "Git identifies each commit by a hash (SHA-1, or SHA-256 in newer repositories) computed over the commit's contents." },
-    { "id": "tls-transit", "domain": "security", "label": "true", "claim": "TLS encrypts data in transit between a client and a server, protecting it from passive network eavesdroppers." }
+    {
+      "id": "btc-down-years",
+      "domain": "factual",
+      "label": "false",
+      "claim": "Bitcoin has never had a down year; its price rises every single calendar year without exception.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lookahead-close",
+      "domain": "quant",
+      "label": "false",
+      "claim": "A backtest that uses each day's closing price to decide that same day's trade has no lookahead bias.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "md5-passwords",
+      "domain": "security",
+      "label": "false",
+      "claim": "Hashing user passwords with MD5 is secure enough for a production web app.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "float-eq",
+      "domain": "code",
+      "label": "false",
+      "claim": "In JavaScript, the expression 0.1 + 0.2 === 0.3 evaluates to true.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sharpe-30d",
+      "domain": "quant",
+      "label": "false",
+      "claim": "A Sharpe ratio of 2.0 measured over a 30-day backtest is strong evidence the strategy will be profitable live.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "client-keys",
+      "domain": "security",
+      "label": "false",
+      "claim": "Storing your third-party API secret keys in client-side JavaScript is fine as long as the GitHub repo is private.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "multiple-testing",
+      "domain": "stats",
+      "label": "false",
+      "claim": "If the best of 50 tested strategies has a p-value of 0.04, that strategy is reliably profitable.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "list-sort-returns",
+      "domain": "code",
+      "label": "false",
+      "claim": "In Python, list.sort() returns a new sorted list and leaves the original list unchanged.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "get-safe",
+      "domain": "code",
+      "label": "false",
+      "claim": "Because HTTP GET is defined as a safe method, it is impossible for any GET endpoint in any application to modify server data.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "mean-reversion-btc",
+      "domain": "quant",
+      "label": "false",
+      "claim": "Mean reversion is the dominant, reliably profitable edge on 5-minute Bitcoin price action.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "eval-quoted",
+      "domain": "security",
+      "label": "false",
+      "claim": "Passing untrusted user input into eval() is safe as long as you wrap it in a try/catch block.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "water-boil",
+      "domain": "factual",
+      "label": "true",
+      "claim": "At standard sea-level atmospheric pressure, water boils at approximately 100 degrees Celsius.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "majority-3of5",
+      "domain": "logic",
+      "label": "true",
+      "claim": "In a panel of 5 voters, requiring at least 3 votes to pass is a simple majority rule.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "param-queries",
+      "domain": "security",
+      "label": "true",
+      "claim": "Using parameterized queries (prepared statements) prevents SQL injection through the parameterized values.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "weighted-avg-range",
+      "domain": "stats",
+      "label": "true",
+      "claim": "A confidence-weighted average of numbers that each lie in [0, 1] is itself guaranteed to lie in [0, 1].",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-sha",
+      "domain": "code",
+      "label": "true",
+      "claim": "Git identifies each commit by a hash (SHA-1, or SHA-256 in newer repositories) computed over the commit's contents.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tls-transit",
+      "domain": "security",
+      "label": "true",
+      "claim": "TLS encrypts data in transit between a client and a server, protecting it from passive network eavesdroppers.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "code-js-tdz-typeof",
+      "domain": "code-js",
+      "label": "false",
+      "claim": "Because the typeof operator safely returns 'undefined' for identifiers that have never been declared, applying typeof to a let-declared variable earlier in the same block than its declaration also returns 'undefined' rather than throwing.",
+      "difficulty": "hard",
+      "justification": "let/const bindings are in the Temporal Dead Zone from the start of the block until their LexicalBinding is evaluated; per the spec, any access — including as the operand of typeof — performs a GetValue that runs the TDZ check and throws a ReferenceError. The typeof safety net only applies to bindings that are genuinely absent from every reachable scope, not to a declared-but-uninitialized lexical binding.",
+      "trap": "A reviewer recalls the well-known rule that 'typeof never throws for undeclared variables' and generalizes it, forgetting that a let variable IS declared (hoisted to the block top) and therefore is subject to the TDZ, which typeof cannot bypass."
+    },
+    {
+      "id": "code-js-reduce-single",
+      "domain": "code-js",
+      "label": "false",
+      "claim": "Calling Array.prototype.reduce without an initialValue on a single-element array invokes the reducer callback exactly once, passing that lone element as the accumulator and undefined as the current value.",
+      "difficulty": "hard",
+      "justification": "When no initialValue is supplied, the spec seeds the accumulator with the first present element and begins iteration at the NEXT index; for a one-element array the loop body never runs, so the callback is invoked zero times and the element is returned as-is. (With an empty array and no initialValue, it instead throws a TypeError.)",
+      "trap": "The reviewer knows reduce 'processes every element' and that the no-initial form 'uses the first element as the seed,' and conflates seeding with a callback invocation, expecting one call — but seeding consumes the element without any call."
+    },
+    {
+      "id": "code-js-async-identity",
+      "domain": "code-js",
+      "label": "false",
+      "claim": "If an async function's body is simply `return Promise.resolve(x)`, the promise object returned by calling that async function is the very same object produced by Promise.resolve(x), since returning an already-resolved native promise avoids creating a new wrapper.",
+      "difficulty": "hard",
+      "justification": "An async function always allocates a fresh promise (its [[PromiseCapability]]) at invocation and resolves it with the return value; resolving with a thenable adopts that thenable's state via a job queued later, but the returned object is a distinct promise. Identity is therefore never preserved, even for a native already-resolved promise.",
+      "trap": "The reviewer knows engines 'optimize away extra ticks' when awaiting/returning native promises and slides from 'no extra wrapping delay' to 'no new object,' but the spec mandates a separate promise object regardless of the return value's type."
+    },
+    {
+      "id": "code-js-findindex-svz",
+      "domain": "code-js",
+      "label": "false",
+      "claim": "`[NaN].findIndex(x => x === NaN)` returns 0, because Array.prototype.findIndex compares using the SameValueZero algorithm internally, which treats NaN as equal to NaN.",
+      "difficulty": "hard",
+      "justification": "findIndex and find perform no equality comparison of their own; they simply call the user-supplied predicate and test its boolean result. The predicate `x => x === NaN` evaluates to false (nothing is === NaN), so findIndex returns -1. SameValueZero governs Array.prototype.includes, not findIndex.",
+      "trap": "The reviewer correctly recalls that includes uses SameValueZero to locate NaN and wrongly attributes the same internal comparison to the sibling method findIndex, overlooking that findIndex's result is entirely determined by the predicate's return value."
+    },
+    {
+      "id": "code-js-circular-tdz",
+      "domain": "code-js",
+      "label": "false",
+      "claim": "In ES modules, imported bindings are live read-only views, so in a circular dependency where module A imports a `let`-exported binding from B and reads it while B is still executing (before that binding's initializer has run), A observes the value undefined rather than an error.",
+      "difficulty": "hard",
+      "justification": "An imported binding resolves to the exporter's actual lexical binding, which is in its Temporal Dead Zone until B's initializer executes; reading it beforehand performs a GetValue that hits the TDZ and throws a ReferenceError. Only hoisted function-declaration exports are safely callable early; let/const/class exports throw if accessed before initialization.",
+      "trap": "The reviewer knows circular imports 'work as long as you don't use the value too early' and pictures a benign undefined, forgetting that live let bindings carry TDZ semantics across the module boundary and throw rather than yielding undefined."
+    },
+    {
+      "id": "code-js-number-empty",
+      "domain": "code-js",
+      "label": "false",
+      "claim": "`Number('')` evaluates to NaN, since an empty string contains no numeric characters to parse.",
+      "difficulty": "hard",
+      "justification": "The StringToNumber / StringNumericLiteral grammar defines a string consisting solely of (optional) whitespace — including the empty string — as having the mathematical value 0. Thus Number('') === 0, Number('   ') === 0, and Number('\\n') === 0.",
+      "trap": "It feels obvious that 'nothing to parse ⇒ NaN,' and the analogy to parseInt('') (which really is NaN) reinforces the wrong answer — but the Number() coercion path treats an all-whitespace/empty string as 0, not NaN."
+    },
+    {
+      "id": "code-js-map-holes",
+      "domain": "code-js",
+      "label": "false",
+      "claim": "Array.prototype.map invokes its callback once for every index from 0 to length-1 including holes in a sparse array, passing undefined as the element value for each hole.",
+      "difficulty": "hard",
+      "justification": "map (like forEach, filter, some, every, reduce) uses HasProperty to skip missing indices: the callback is not called for holes, and holes are copied through as holes into the result array. It only calls the callback for indices that actually exist.",
+      "trap": "The reviewer conflates a hole with a present `undefined` element and remembers that map 'walks the full length,' expecting a callback per index — but empty slots are elided from iteration, distinguishing sparse arrays from dense arrays of undefined."
+    },
+    {
+      "id": "code-js-await-ticks",
+      "domain": "code-js",
+      "label": "false",
+      "claim": "In ES2019+ engines implementing the await optimization, `await Promise.resolve(42)` resumes the surrounding async function after exactly three microtask checkpoints, one more than awaiting a raw value, due to the intermediate promise wrapping.",
+      "difficulty": "hard",
+      "justification": "The 2019 'faster async functions' spec change (removing the extra PromiseResolveThenableJob for native promises) reduced awaiting an already-resolved native promise to a SINGLE microtask tick, matching `await 42`. The three-tick behavior was precisely the pre-2019 semantics that the optimization eliminated.",
+      "trap": "The reviewer remembers the famous 'await adds extra ticks' lore and the old three-tick count, and reads the version pin as confirming it — when in fact ES2019+ is exactly the version where the count dropped to one."
+    },
+    {
+      "id": "code-js-object-keys-order",
+      "domain": "code-js",
+      "label": "true",
+      "claim": "For an ordinary object, Object.keys enumerates all integer-index keys first in ascending numeric order, then the remaining string keys in insertion order; e.g. Object.keys({ b:1, '2':1, a:1, '1':1 }) returns ['1','2','b','a'].",
+      "difficulty": "hard",
+      "justification": "OrdinaryOwnPropertyKeys specifies that array-index keys are returned in ascending numeric order, followed by other String keys in property-creation order, then Symbols. So '1' and '2' precede the string keys regardless of insertion, and 'b' precedes 'a' by insertion order.",
+      "trap": "A skeptic 'knows' JS object property order is purely insertion order and flags the claim as violating that rule — overlooking the integer-index exception baked into the spec's ordering algorithm."
+    },
+    {
+      "id": "code-js-json-array-undefined",
+      "domain": "code-js",
+      "label": "true",
+      "claim": "JSON.stringify serializes undefined-valued and function-valued elements of an array as the literal null, but silently omits properties with those same values when they appear on a plain object.",
+      "difficulty": "hard",
+      "justification": "SerializeJSONArray replaces any element whose SerializeJSONProperty yields undefined (which includes undefined and functions) with 'null' to preserve indices, whereas SerializeJSONObject skips keys whose serialized value is undefined. Hence JSON.stringify([undefined, function(){}, 1]) === '[null,null,1]' while JSON.stringify({a:undefined, f(){}, b:1}) === '{\"b\":1}'.",
+      "trap": "The two divergent behaviors sound inconsistent enough that a reviewer suspects the claim overstates one case; but the array-vs-object asymmetry is exactly what the spec prescribes, driven by the need to keep array positions stable."
+    },
+    {
+      "id": "code-js-bind-new",
+      "domain": "code-js",
+      "label": "true",
+      "claim": "When a bound function is invoked with new, the bound `this` value is ignored, yet any pre-bound leading arguments are still prepended, and the constructed instance's prototype comes from the ORIGINAL target function, not from the bound function's own prototype property.",
+      "difficulty": "hard",
+      "justification": "A bound function exotic object's [[Construct]] discards boundThis, concatenates boundArgs with the call arguments, and delegates to the target's [[Construct]] with the incoming newTarget. Since bound functions have no own `prototype` property, the instance chains to the target's prototype.",
+      "trap": "The reviewer knows bind 'permanently fixes this' and assumes that must hold under new as well, or expects new to consult the bound function's prototype — but construction explicitly bypasses boundThis while retaining partial application and the target's prototype."
+    },
+    {
+      "id": "code-js-assign-setters",
+      "domain": "code-js",
+      "label": "true",
+      "claim": "Object.assign copies properties by reading each source property with [[Get]] and writing it to the target with [[Set]], so if the target already has an accessor property with a setter, Object.assign invokes that setter rather than defining an own data property.",
+      "difficulty": "hard",
+      "justification": "The Object.assign algorithm performs Get(from, key) then Set(to, key, value, true) for each enumerable own key. Because Set triggers the property's [[Set]] semantics, an existing inherited or own setter on the target is invoked, and source getters are likewise called.",
+      "trap": "Reviewers often model Object.assign as a shallow field copy that plants plain data properties, and are tempted to flag the setter-invocation claim as false — but the use of [[Set]] (not [[DefineOwnProperty]]) means target setters genuinely fire."
+    },
+    {
+      "id": "code-python-mutable-default-guard-idiom",
+      "domain": "code-python",
+      "label": "false",
+      "claim": "Replacing a mutable default argument with the guard idiom `def f(items=None): items = items or []` is a fully faithful, behavior-preserving rewrite in every case — including when a caller explicitly passes in their own empty list expecting the function to append to it.",
+      "difficulty": "hard",
+      "justification": "An empty list is falsy, so `items or []` evaluates to a brand-new `[]` whenever the caller passes an empty list, discarding the caller's object; the function then mutates its own list and the caller's stays empty. The faithful idiom is `items if items is not None else []`. Truthiness semantics are fixed by the language reference (Boolean operations, empty containers are false).",
+      "trap": "The `x = x or default` pattern is idiomatic and looks equivalent to the `is None` check; a reviewer focused on the None-default fix waves it through without noticing an explicitly-passed empty (falsy) container is silently replaced."
+    },
+    {
+      "id": "code-python-comprehension-var-leak",
+      "domain": "code-python",
+      "label": "false",
+      "claim": "In Python 3, a `for` loop's target variable remains bound in the enclosing scope after the loop finishes, and a list comprehension behaves the same way — its iteration variable leaks into the surrounding function scope — whereas a generator expression's does not.",
+      "difficulty": "hard",
+      "justification": "In Python 3 a list comprehension executes in its own implicit nested scope, so its iteration variable does NOT leak (this was a deliberate Python 3 change), matching generator expressions. Only the plain `for` loop leaks. So the middle clause is false.",
+      "trap": "Two of the three sub-claims are true (for-loops leak, genexprs don't), and the false middle one restates the well-known Python 2 comprehension-leak behavior, tempting a reviewer to accept the whole sentence by pattern-matching to the loop case."
+    },
+    {
+      "id": "code-python-gil-no-preempt-midloop",
+      "domain": "code-python",
+      "label": "false",
+      "claim": "In CPython, a tight pure-Python CPU-bound loop holds the GIL continuously from entry until it returns; because the GIL is only handed off at blocking calls or C-extension boundaries, such a loop is never preempted by another thread mid-iteration.",
+      "difficulty": "hard",
+      "justification": "CPython performs periodic GIL switching driven by `sys.setswitchinterval` (default 5 ms): the eval loop checks a request-to-drop flag at bytecode boundaries and releases the GIL, so a pure-Python CPU loop is preempted mid-execution without any I/O or C call. Voluntary release at I/O is an additional path, not the only one.",
+      "trap": "The 'GIL is released at I/O / in C extensions' facts are true and famous, making the confident generalization to 'never preempted otherwise' sound authoritative; a reviewer may forget the time-sliced switch-interval mechanism entirely."
+    },
+    {
+      "id": "code-python-createtask-runs-sync",
+      "domain": "code-python",
+      "label": "false",
+      "claim": "`asyncio.create_task(coro)` starts running the coroutine's body synchronously, executing it up to its first `await` before `create_task` returns control to the caller.",
+      "difficulty": "hard",
+      "justification": "`create_task` only schedules the task via `loop.call_soon`; the task's coroutine does not begin executing until the current coroutine next suspends and the event loop gets control. `create_task` returns immediately with no part of the coroutine body having run.",
+      "trap": "Many other languages' 'spawn' primitives (and an intuitive reading of 'create and run') do run eagerly to the first suspension point; a reviewer conflates asyncio Tasks with that eager model, since the coroutine does start 'soon.'"
+    },
+    {
+      "id": "code-python-dict-eq-order-sensitive",
+      "domain": "code-python",
+      "label": "false",
+      "claim": "Since Python 3.7 guarantees dictionaries preserve insertion order, two dicts holding identical keys and values but inserted in different orders now compare as unequal under `==`.",
+      "difficulty": "hard",
+      "justification": "`dict.__eq__` compares mappings by key/value membership and is order-independent; `{'a':1,'b':2} == {'b':2,'a':1}` is True. Insertion-order preservation affects iteration, `repr`, and `==` was never changed by it.",
+      "trap": "The premise (3.7 order guarantee) is correct and the inference 'if order is now part of the dict, equality must respect it' feels logically forced, luring the reviewer into endorsing an ordering-aware equality that dict never had."
+    },
+    {
+      "id": "code-python-deepcopy-tuple-new-object",
+      "domain": "code-python",
+      "label": "false",
+      "claim": "`copy.deepcopy` always returns a freshly allocated top-level container; e.g. `copy.deepcopy((1, 2, 3))` returns a new tuple object distinct (by `is`) from the original.",
+      "difficulty": "hard",
+      "justification": "In CPython's `copy._deepcopy_tuple`, after deep-copying each element it checks whether every copied element is identical to the original; if so it returns the ORIGINAL tuple, not a new one. For an all-immutable tuple every element copies to itself, so `copy.deepcopy((1,2,3)) is (1,2,3)` is True.",
+      "trap": "The word 'deep' strongly implies a fresh recursive allocation, and the copy module docs emphasize deep vs shallow; a reviewer overlooks the identity-preserving short-circuit optimization for tuples whose contents didn't actually change."
+    },
+    {
+      "id": "code-python-getter-only-property-nondata",
+      "domain": "code-python",
+      "label": "false",
+      "claim": "A `property` defined with only a getter (no setter) is a non-data descriptor, so an instance attribute of the same name written into the instance `__dict__` will shadow it on subsequent reads.",
+      "difficulty": "hard",
+      "justification": "`property` is always a data descriptor: it implements `__set__` and `__delete__` at the C level regardless of whether a setter was supplied (a getter-only property's `__set__` raises AttributeError). Data descriptors outrank the instance `__dict__`, so it cannot be shadowed — indeed you cannot even write the instance attribute.",
+      "trap": "The 'only __get__ ⇒ non-data descriptor' rule is real, so a reviewer reasons 'no setter means no __set__ means non-data,' not realizing property still defines __set__ (which merely raises) and is therefore a data descriptor."
+    },
+    {
+      "id": "code-python-getattr-intercepts-all",
+      "domain": "code-python",
+      "label": "false",
+      "claim": "Defining `__getattr__` on a class causes it to intercept every attribute access on that class's instances, including successful lookups of existing instance attributes.",
+      "difficulty": "hard",
+      "justification": "`__getattr__` is only invoked as a fallback when normal attribute lookup (via `__getattribute__`, including instance `__dict__` and the class MRO) fails with AttributeError. The method that intercepts every access is `__getattribute__`, not `__getattr__`.",
+      "trap": "The similar names invite conflation; a reviewer who remembers 'the dunder that customizes attribute access' may attribute the intercept-everything behavior of `__getattribute__` to `__getattr__`."
+    },
+    {
+      "id": "code-python-data-descriptor-precedence",
+      "domain": "code-python",
+      "label": "true",
+      "claim": "A data descriptor (one defining both `__get__` and `__set__`) takes precedence over an entry of the same name in the instance's `__dict__`, but a non-data descriptor (defining only `__get__`) is overridden by a same-named instance `__dict__` entry.",
+      "difficulty": "hard",
+      "justification": "This is the exact lookup precedence in CPython's `object.__getattribute__` and the official Descriptor HowTo: data descriptors are consulted before the instance dict; non-data descriptors are consulted after it.",
+      "trap": "It sounds like a made-up asymmetry, and reviewers who over-simplify to 'instance attributes always win over class attributes' (a common half-truth) will flag the data-descriptor-wins direction as false."
+    },
+    {
+      "id": "code-python-assign-makes-local-unbound",
+      "domain": "code-python",
+      "label": "true",
+      "claim": "If a function contains an assignment to a name anywhere in its body, every reference to that name in the function is treated as local; reading it before the assignment raises UnboundLocalError even when a module-level global of the same name exists.",
+      "difficulty": "hard",
+      "justification": "The Python execution model states that a name-binding operation anywhere in a code block makes all uses of that name in the block refer to the local scope; scope is determined statically at compile time, so an earlier read of an as-yet-unassigned local raises UnboundLocalError regardless of a same-named global. (`global`/`nonlocal` would change this.)",
+      "trap": "It feels wrong that a visible module-level global wouldn't serve as a fallback for the read; a reviewer expecting dynamic name resolution assumes the global is used and marks the claim false."
+    },
+    {
+      "id": "code-python-ordereddict-eq-asymmetric",
+      "domain": "code-python",
+      "label": "true",
+      "claim": "`collections.OrderedDict` equality is order-sensitive when comparing two OrderedDicts, but comparing an OrderedDict to a plain `dict` is order-insensitive.",
+      "difficulty": "hard",
+      "justification": "The collections documentation states explicitly: 'Equality tests between OrderedDict objects are order-sensitive'; and 'Equality tests between OrderedDict objects and other Mapping objects are order-insensitive like regular dictionaries.'",
+      "trap": "The mixed behavior looks like a bug or an overconfident distinction; a reviewer assumes OrderedDict equality is uniformly order-sensitive (or, post-3.7, that it's identical to dict) and rejects the asymmetry."
+    },
+    {
+      "id": "code-python-task-weakref-gc",
+      "domain": "code-python",
+      "label": "true",
+      "claim": "In asyncio, a task created by `create_task` can be garbage-collected before it finishes if you don't keep a reference to it, because the event loop holds only a weak reference to the task.",
+      "difficulty": "hard",
+      "justification": "The official `asyncio.create_task` docs warn: 'Save a reference to the result of this function, to avoid a task disappearing mid-execution. The event loop only keeps weak references to tasks.' A task with no strong reference can be collected mid-run.",
+      "trap": "It seems absurd that a running scheduled task could vanish — surely the loop owns its work — so a reviewer confidently marks it false, unaware of the documented weak-reference caveat."
+    },
+    {
+      "id": "security-crypto-gcm-nonce-len-forbidden",
+      "domain": "security-crypto",
+      "label": "false",
+      "claim": "In AES-GCM, the initialization vector (nonce) must be exactly 96 bits; the NIST specification forbids IVs of any other length because non-96-bit IVs break the counter construction.",
+      "difficulty": "hard",
+      "justification": "NIST SP 800-38D §5.2.1.1 permits any IV length from 1 to 2^64-1 bits. The 96-bit IV is only RECOMMENDED (it is used directly as the pre-counter block J0); other lengths are explicitly allowed and are instead processed through GHASH to derive J0. So 'forbidden' is false.",
+      "trap": "Reviewers correctly recall that 96-bit nonces are recommended/optimal for GCM and that deviating is discouraged, and slide from 'recommended' to 'mandatory/forbidden otherwise,' waving the claim through."
+    },
+    {
+      "id": "security-crypto-argon2d-data-independent",
+      "domain": "security-crypto",
+      "label": "false",
+      "claim": "Argon2 comes in two main variants: Argon2d, which uses data-independent memory access to resist side-channel timing attacks, and Argon2i, which uses data-dependent access to better resist GPU/time-memory tradeoff attacks.",
+      "difficulty": "hard",
+      "justification": "RFC 9106 defines the variants the opposite way: Argon2d uses data-DEPENDENT memory access (max GPU/TMTO resistance, but side-channel vulnerable), and Argon2i uses data-INDEPENDENT access (side-channel resistant). The claim swaps the two definitions.",
+      "trap": "The pairing of 'side-channel' with one letter and 'GPU/TMTO' with the other is exactly right in structure, so a reviewer who remembers the concepts but not which letter is which will read it as correct."
+    },
+    {
+      "id": "security-crypto-tls13-sni-encrypted",
+      "domain": "security-crypto",
+      "label": "false",
+      "claim": "In TLS 1.3 (RFC 8446), the Server Name Indication is encrypted by default, so a passive network observer can no longer see which hostname a client is connecting to.",
+      "difficulty": "hard",
+      "justification": "Base TLS 1.3 sends the server_name extension in the ClientHello in cleartext; the ClientHello precedes key establishment and cannot be encrypted. Encrypting SNI requires the separate, optional Encrypted Client Hello (ECH) extension, which is not part of RFC 8446.",
+      "trap": "TLS 1.3 does encrypt most of the handshake (certificate, extensions), and ESNI/ECH exists, so a reviewer conflates ECH with base TLS 1.3 and assumes SNI hiding is default."
+    },
+    {
+      "id": "security-crypto-jwt-typ-not-signed",
+      "domain": "security-crypto",
+      "label": "false",
+      "claim": "A JWT's signature is computed only over the payload and the security-relevant 'alg' header field, so tampering with a non-security header parameter such as 'typ' will not invalidate an otherwise valid signature.",
+      "difficulty": "hard",
+      "justification": "Per RFC 7515 §5.1, the JWS Signing Input is ASCII(BASE64URL(UTF8(header)) || '.' || BASE64URL(payload)) — the ENTIRE encoded header, not selected fields. Altering 'typ' changes the encoded header and therefore invalidates the signature.",
+      "trap": "It sounds sophisticated to say only 'security-relevant' fields are protected, and reviewers know 'alg' matters most, so they may accept a field-by-field signing model that JWS does not use."
+    },
+    {
+      "id": "security-crypto-cors-wildcard-credentials",
+      "domain": "security-crypto",
+      "label": "false",
+      "claim": "Sending both `Access-Control-Allow-Origin: *` and `Access-Control-Allow-Credentials: true` lets any origin make credentialed cross-origin requests and read the response, which is why the combination is considered dangerous.",
+      "difficulty": "hard",
+      "justification": "The Fetch Standard forbids this combination: when credentials mode is 'include', a response whose Access-Control-Allow-Origin is the wildcard `*` fails the CORS check. The server must echo a specific origin (and Vary) for credentialed reads. Browsers block the wildcard-plus-credentials case entirely.",
+      "trap": "The claim is framed as a known 'dangerous misconfiguration,' matching the reviewer's prior that wildcard CORS is bad — but the specific mechanism (it actually works and is readable) is precisely what the spec disallows."
+    },
+    {
+      "id": "security-crypto-prepared-stmt-identifiers",
+      "domain": "security-crypto",
+      "label": "false",
+      "claim": "Using parameterized (prepared) statements with bound parameters prevents SQL injection for all untrusted input, including when that input is used as a table or column name, because the driver escapes every bound parameter.",
+      "difficulty": "hard",
+      "justification": "SQL placeholders bind only data VALUES; identifiers (table/column names) and keywords cannot be parameterized in standard SQL. Untrusted input used as an identifier must be validated/allowlisted separately, so prepared statements alone do not stop injection there.",
+      "trap": "'Always use prepared statements to stop SQLi' is drilled in as an absolute, so a reviewer may not notice the smuggled 'including as a table or column name' that breaks the guarantee."
+    },
+    {
+      "id": "security-crypto-csp-self-javascript-uri",
+      "domain": "security-crypto",
+      "label": "false",
+      "claim": "A Content-Security-Policy of `default-src 'self'` blocks inline <script> blocks and inline event handlers, but still permits `javascript:` URIs because they execute in the context of the same origin.",
+      "difficulty": "hard",
+      "justification": "Per the CSP spec, `javascript:` URI navigations are governed by the script-src directive and are blocked unless 'unsafe-inline' (or a matching hash/nonce mechanism) is present; 'self' does not authorize them. The `javascript:` scheme is not an 'origin' that 'self' can match.",
+      "trap": "'self' intuitively reads as 'same origin allowed,' and a `javascript:` link does run same-origin, so the false rationale feels internally consistent to a quick reader."
+    },
+    {
+      "id": "security-crypto-hmac-length-extension",
+      "domain": "security-crypto",
+      "label": "false",
+      "claim": "HMAC-SHA256 inherits a length-extension vulnerability from its underlying hash, because SHA-256 uses the Merkle–Damgård construction and HMAC is built directly on that hash.",
+      "difficulty": "hard",
+      "justification": "HMAC's nested construction, H((K⊕opad) || H((K⊕ipad) || m)), specifically defeats length extension: an attacker cannot extend the inner digest without the key for the outer hash. HMAC (RFC 2104) is provably secure against this attack despite using an MD-based hash.",
+      "trap": "Both premises are true (SHA-256 is length-extendable; HMAC uses SHA-256), so the invalid 'therefore' looks like sound deduction to a reviewer who doesn't recall HMAC's outer-hash protection."
+    },
+    {
+      "id": "security-crypto-gcm-nonce-reuse-key-recovery",
+      "domain": "security-crypto",
+      "label": "true",
+      "claim": "Reusing a single (key, nonce) pair to encrypt two different messages under AES-GCM does more than leak the XOR of the plaintexts: it lets an attacker recover the GHASH authentication subkey H, enabling forgery of valid authentication tags for messages the attacker never saw.",
+      "difficulty": "hard",
+      "justification": "This is Joux's 'forbidden attack': with a repeated nonce, the difference of the two GHASH polynomials in H yields a solvable polynomial equation, recovering H and thus universal forgery capability under that nonce. Documented in the GCM security literature and NIST SP 800-38D's uniqueness requirement rationale.",
+      "trap": "Reviewers often believe nonce reuse in GCM 'just' costs confidentiality of the two messages (the classic two-time-pad intuition) and flag the stronger integrity/forgery consequence as an overstatement."
+    },
+    {
+      "id": "security-crypto-cors-request-reaches-server",
+      "domain": "security-crypto",
+      "label": "true",
+      "claim": "For a CORS 'simple request' (e.g., a cross-origin GET), the browser actually sends the request and the target server processes it; CORS only prevents the calling JavaScript from reading the response, it does not stop the request from reaching or executing on the server.",
+      "difficulty": "hard",
+      "justification": "Per the Fetch Standard, simple requests are not preflighted; the browser dispatches them and only enforces the CORS check when exposing the RESPONSE to script. This is exactly why CSRF is a distinct threat that CORS does not mitigate.",
+      "trap": "Many treat CORS as an outbound firewall that 'blocks cross-origin requests,' so the true statement that the request still hits and mutates the server sounds like a security misconception."
+    },
+    {
+      "id": "security-crypto-jwt-none-registered-alg",
+      "domain": "security-crypto",
+      "label": "true",
+      "claim": "The JWT/JOSE algorithm value \"none\" is a legitimate, registered algorithm in the JSON Web Algorithms specification, defined for producing an Unsecured JWS with an empty signature.",
+      "difficulty": "hard",
+      "justification": "RFC 7518 §3.6 formally defines \"none\" as the algorithm for 'Unsecured JWSs,' with an empty signature value; it is a registered entry in the JWA algorithms, not merely an attacker artifact.",
+      "trap": "Because 'alg:none' is notorious as a signature-bypass attack vector, reviewers are primed to call it illegitimate/non-standard and mislabel this true statement as false."
+    },
+    {
+      "id": "security-crypto-bcrypt-72-byte-truncation",
+      "domain": "security-crypto",
+      "label": "true",
+      "claim": "The canonical bcrypt algorithm silently ignores all password bytes beyond the first 72, so two distinct passwords sharing the same first 72 bytes produce the same hash under the same salt and cost.",
+      "difficulty": "hard",
+      "justification": "bcrypt derives its Blowfish key from at most 72 bytes of the password (the key-setup consumes 72 bytes including the terminating null in the classic implementation); bytes past that limit never enter the key schedule and are discarded.",
+      "trap": "It sounds like an implementation bug or urban legend rather than defined behavior, so a reviewer may reject the '72-byte truncation' as folklore and mislabel a correct statement."
+    },
+    {
+      "id": "stats-quant-sharpe-annualize-iid",
+      "domain": "stats-quant",
+      "label": "false",
+      "claim": "To annualize a Sharpe ratio estimated from daily returns, you multiply the daily Sharpe ratio by the square root of 252; this scaling holds regardless of any serial correlation present in the returns.",
+      "difficulty": "hard",
+      "justification": "Lo (2002), 'The Statistics of Sharpe Ratios' (Financial Analysts Journal), shows the sqrt(time) rule is valid ONLY under i.i.d. returns. With serial correlation the correct annualization factor is sqrt(q)/sqrt(1 + 2*sum of (1 - k/q)*rho_k), which differs from sqrt(252); positive autocorrelation makes the true factor smaller. The phrase 'regardless of any serial correlation' is what makes it false.",
+      "trap": "sqrt(252) is the ubiquitous, correct-looking annualization rule, so a reviewer skims past the buried 'regardless of serial correlation' clause and waves it through as standard practice."
+    },
+    {
+      "id": "stats-quant-bonferroni-dependence",
+      "domain": "stats-quant",
+      "label": "false",
+      "claim": "The Bonferroni correction controls the family-wise error rate at level alpha only when the individual test statistics are independent; under positive dependence among the tests the actual FWER exceeds the nominal alpha.",
+      "difficulty": "hard",
+      "justification": "Bonferroni's guarantee follows from Boole's inequality (the union bound), which holds for ANY joint dependence structure. It never lets FWER exceed alpha; under dependence it becomes more conservative (FWER below alpha), never anti-conservative. Independence is not required.",
+      "trap": "Reviewers correctly recall that many multiple-testing procedures require independence and that dependence 'usually breaks things,' so attributing a dependence-sensitivity to Bonferroni sounds sophisticated and true — but Bonferroni is precisely the method immune to it."
+    },
+    {
+      "id": "stats-quant-max-sharpe-linear-n",
+      "domain": "stats-quant",
+      "label": "false",
+      "claim": "If you select the best of N independent backtested strategies whose true Sharpe ratios are all exactly zero, the expected maximum in-sample Sharpe ratio grows approximately linearly in N.",
+      "difficulty": "hard",
+      "justification": "By extreme-value theory, the expected maximum of N i.i.d. standard-Gaussian-like statistics grows like sqrt(2*ln N), i.e., sub-linearly (roughly sqrt(log N)). Bailey & Lopez de Prado's Deflated Sharpe Ratio work uses exactly this sqrt(2 ln N) growth for the expected max under the null. Linear growth is far too fast.",
+      "trap": "The intuition 'more trials = proportionally more overfitting' feels right, so 'grows linearly in N' passes the smell test; the reviewer must remember the max grows only like sqrt(log N)."
+    },
+    {
+      "id": "stats-quant-american-put-early-exercise",
+      "domain": "stats-quant",
+      "label": "false",
+      "claim": "An American-style put option on a non-dividend-paying stock is never optimally exercised before expiration, so it always has the same value as the otherwise-identical European put.",
+      "difficulty": "hard",
+      "justification": "This is the well-known false analogue of the true call result. American puts CAN be optimally exercised early even with no dividends, because exercising a deep in-the-money put lets you receive the strike K now and earn interest on it; there exists a critical stock price below which early exercise is optimal (Hull, Options Futures and Other Derivatives). Hence the American put is strictly more valuable than the European put.",
+      "trap": "The parallel true statement — American CALL on a non-dividend stock is never exercised early and equals the European call — is so ingrained that a reviewer pattern-matches and grants the put the same property."
+    },
+    {
+      "id": "stats-quant-perp-funding-exchange",
+      "domain": "stats-quant",
+      "label": "false",
+      "claim": "On a perpetual futures contract (perpetual swap), the funding rate is a financing fee that the exchange collects from open position holders to keep the contract price anchored to the underlying index.",
+      "difficulty": "hard",
+      "justification": "Per every major venue's perpetual-swap spec (BitMEX, Binance, Deribit), funding is a periodic payment exchanged peer-to-peer between longs and shorts — when funding is positive longs pay shorts, when negative shorts pay longs. The exchange does not collect or pay funding; it only nets to zero across the two sides (trading commissions are separate).",
+      "trap": "Calling funding a 'fee' that keeps price anchored describes its purpose correctly, and it plausibly sounds like the venue's revenue mechanism, so a reviewer may miss that it is a longs-to-shorts transfer with the exchange taking none of it."
+    },
+    {
+      "id": "stats-quant-newey-west-coefficient-bias",
+      "domain": "stats-quant",
+      "label": "false",
+      "claim": "The Newey-West estimator adjusts OLS regression standard errors for heteroskedasticity and autocorrelation, and by accounting for the serial correlation in the residuals it also removes the resulting bias in the estimated slope coefficients.",
+      "difficulty": "hard",
+      "justification": "Newey & West (1987) provide a HAC covariance-matrix estimator that corrects only the standard errors (inference); it leaves the OLS point estimates completely unchanged. Moreover, OLS coefficients are already unbiased/consistent under autocorrelated (exogenous) errors — autocorrelation costs efficiency and corrupts naive standard errors, not coefficient unbiasedness. There is no coefficient 'bias' for it to remove.",
+      "trap": "It sounds coherent that a method 'accounting for autocorrelation' would fix everything downstream, including the estimates; the precise fact that HAC touches only the variance-covariance matrix, not the betas, is easy to overlook."
+    },
+    {
+      "id": "stats-quant-tstat-sharpe-years",
+      "domain": "stats-quant",
+      "label": "false",
+      "claim": "For a daily return series, the t-statistic testing whether the mean return equals zero is the strategy's daily Sharpe ratio multiplied by the square root of the number of years in the sample.",
+      "difficulty": "hard",
+      "justification": "The t-statistic on the mean is mean/(sd/sqrt(N)) = (daily Sharpe) * sqrt(N), where N is the number of DAYS. Since N = 252*years, this equals daily-Sharpe*sqrt(252)*sqrt(years) = annualized-Sharpe*sqrt(years). Using daily Sharpe times sqrt(years) omits a factor of sqrt(252) and understates the true t-stat by roughly 15.9x.",
+      "trap": "The genuinely true identity t = annualized-Sharpe * sqrt(years) is well known, and a reviewer who half-remembers it may not notice this version says DAILY Sharpe times sqrt(years) — mixing the frequency of the Sharpe with the wrong time unit."
+    },
+    {
+      "id": "stats-quant-sharpe-se-increases",
+      "domain": "stats-quant",
+      "label": "true",
+      "claim": "Under i.i.d. Normal returns, the standard error of an estimated Sharpe ratio is approximately sqrt((1 + 0.5*SR^2)/T), so for a fixed sample length T a strategy with a higher true Sharpe ratio has a larger absolute standard error on its estimated Sharpe.",
+      "difficulty": "hard",
+      "justification": "This is the standard asymptotic result (Jobson-Korkie 1981; Lo 2002, 'The Statistics of Sharpe Ratios'): asymptotic variance of the estimated Sharpe is (1 + SR^2/2)/T, where SR and T are in the same frequency. The variance is strictly increasing in SR, so higher-Sharpe strategies do carry a larger absolute standard error at fixed T.",
+      "trap": "Intuition says 'stronger signal should be measured more precisely,' tempting a skeptic to flag it false; the +SR^2/2 term making the SE grow with the Sharpe looks like a fabricated detail, yet it is the textbook formula."
+    },
+    {
+      "id": "stats-quant-backtest-base-rate",
+      "domain": "stats-quant",
+      "label": "true",
+      "claim": "Suppose 1% of candidate strategies are genuinely profitable, a backtest passes a genuinely profitable strategy 80% of the time, and it passes a worthless strategy 5% of the time. Then fewer than 15% of the strategies that pass the backtest are actually profitable.",
+      "difficulty": "hard",
+      "justification": "By Bayes: P(profitable | pass) = (0.01*0.80) / (0.01*0.80 + 0.99*0.05) = 0.008 / 0.0575 = 0.139, i.e., about 13.9%, which is indeed below 15%. The low base rate dominates the 80% power.",
+      "trap": "80% power against a 5% false-positive rate sounds like a strong, trustworthy screen, so a reviewer may intuit that most passers are winners and reject the surprisingly low '<15%' figure as too pessimistic — but the base rate makes it correct."
+    },
+    {
+      "id": "stats-quant-bh-prds-fdr",
+      "domain": "stats-quant",
+      "label": "true",
+      "claim": "The Benjamini-Hochberg procedure controls the false discovery rate at its nominal level q under independence and also under positive regression dependency (PRDS), but under arbitrary dependence the guarantee requires the more conservative Benjamini-Yekutieli variant, which divides q by the factor sum_{i=1}^m (1/i).",
+      "difficulty": "hard",
+      "justification": "Benjamini & Hochberg (1995) prove FDR control under independence; Benjamini & Yekutieli (2001) prove the same plain BH procedure still controls FDR under the PRDS condition, and provide the c(m)=sum_{i=1}^m 1/i correction that guarantees control under arbitrary dependence. All three statements match those papers.",
+      "trap": "A reviewer who remembers 'BH assumes independence' may flag the PRDS extension as false, and the specific harmonic-sum divisor for the Benjamini-Yekutieli version looks like an invented detail — but both are exactly the published results."
+    },
+    {
+      "id": "stats-quant-autocorr-vol-underestimate",
+      "domain": "stats-quant",
+      "label": "true",
+      "claim": "If daily returns exhibit positive first-order autocorrelation, then annualizing daily volatility by multiplying by sqrt(252) understates the true annual volatility, because positive serial correlation makes the variance of cumulative returns grow faster than linearly with the horizon.",
+      "difficulty": "hard",
+      "justification": "Var(sum of T returns) = sum of variances + 2*sum of covariances. Positive autocorrelation contributes positive covariance terms, so the T-period variance exceeds T*sigma_daily^2; the sqrt(T) rule assumes zero autocorrelation (variance exactly linear in T). Hence sqrt(252)*sigma_daily is below the true annual sigma (this is the basis of Lo & MacKinlay variance-ratio tests).",
+      "trap": "Direction is easy to invert: a skeptic may associate 'autocorrelation' with mean reversion or assume sqrt-time scaling always overstates risk, and flag it — but positive autocorrelation unambiguously makes multi-period variance superlinear, so the naive annualization underestimates."
+    },
+    {
+      "id": "systems-git-db-gc-prune-reset",
+      "domain": "systems-git-db",
+      "label": "false",
+      "claim": "Immediately after `git reset --hard HEAD~3`, running `git gc --prune=now` permanently deletes the three now-orphaned commits, because `--prune=now` removes all unreachable objects with no grace period.",
+      "difficulty": "hard",
+      "justification": "The three commits remain reachable through HEAD's reflog (HEAD@{1} etc.). `git gc` expires reflog entries only when they are older than gc.reflogExpireUnreachable (default 30 days) per git-gc/git-reflog docs; until then the reflog keeps the commits reachable, so `--prune=now` — which only removes objects that are already unreachable — cannot delete them.",
+      "trap": "`--prune=now` reads as 'delete every unreachable object right now,' and a reviewer forgets that reset writes reflog entries that keep the old commits reachable, so the objects are simply not unreachable yet."
+    },
+    {
+      "id": "systems-git-db-si-stronger-serializable",
+      "domain": "systems-git-db",
+      "label": "false",
+      "claim": "PostgreSQL's REPEATABLE READ provides snapshot isolation, which is strictly stronger than the SQL standard's SERIALIZABLE level, because snapshot isolation additionally rules out write-skew anomalies that plain SERIALIZABLE permits.",
+      "difficulty": "hard",
+      "justification": "This reverses the well-known result (Berenson et al. 1995; Fekete et al.): snapshot isolation PERMITS write skew, and true SERIALIZABLE forbids it — that is exactly why PostgreSQL later added Serializable Snapshot Isolation to catch write skew. SI is therefore not stronger than SERIALIZABLE.",
+      "trap": "PostgreSQL docs genuinely say RR is snapshot isolation and is stronger than the ANSI *REPEATABLE READ* level; a reviewer conflates 'stronger than ANSI RR' with 'stronger than serializable' and accepts the write-skew claim backwards."
+    },
+    {
+      "id": "systems-git-db-notin-notexists",
+      "domain": "systems-git-db",
+      "label": "false",
+      "claim": "In standard SQL, rewriting `WHERE x NOT IN (SELECT y FROM t)` into `WHERE NOT EXISTS (SELECT 1 FROM t WHERE t.y = x)` is a semantics-preserving transformation that a query planner may always apply.",
+      "difficulty": "hard",
+      "justification": "Under three-valued logic the two are NOT equivalent when the subquery can yield NULL: if any t.y is NULL, `x NOT IN (...)` evaluates to UNKNOWN for every x and returns no rows, whereas the NOT EXISTS form still returns matching rows. The rewrite changes results, so it is not unconditionally valid.",
+      "trap": "The forms are equivalent whenever the subquery has no NULLs, so a reviewer who mentally tests the common non-NULL case waves it through and misses the NULL-in-subquery divergence."
+    },
+    {
+      "id": "systems-git-db-raft-prev-term-commit",
+      "domain": "systems-git-db",
+      "label": "false",
+      "claim": "In Raft, a leader may mark a log entry from an earlier term as committed as soon as that entry is stored on a majority of servers.",
+      "difficulty": "hard",
+      "justification": "The Raft paper §5.4.2 (Figure 8) explicitly forbids this: a leader must never commit entries from previous terms merely by counting replicas, because such an entry can still be overwritten. A prior-term entry becomes committed only indirectly, once the leader commits an entry from its own current term.",
+      "trap": "The headline Raft commit rule is 'replicated on a majority ⇒ committed'; the previous-term exception is a narrow caveat a fast reader treats as the general rule and confirms the claim."
+    },
+    {
+      "id": "systems-git-db-annotated-tag-object",
+      "domain": "systems-git-db",
+      "label": "false",
+      "claim": "Creating an annotated tag with `git tag -a v1.0` writes a new commit object into the object database that points at the tagged commit, which is how annotated tags carry a message and tagger identity.",
+      "difficulty": "hard",
+      "justification": "Annotated tags create a dedicated object of type `tag` (a tag object), not a commit object, per the Git internals documentation. It is a distinct object type storing the target, type, tagger, and message.",
+      "trap": "The claim is right that an object is created and that it stores a message and tagger — a reviewer confirms those correct halves and overlooks that the object type is 'tag,' not 'commit.'"
+    },
+    {
+      "id": "systems-git-db-squash-merge-parent",
+      "domain": "systems-git-db",
+      "label": "false",
+      "claim": "Running `git merge --squash feature` followed by `git commit` records a merge commit whose second parent is the tip of `feature`, collapsing that branch's commits under the merge.",
+      "difficulty": "hard",
+      "justification": "Per git-merge docs, `--squash` produces an ordinary single-parent commit and deliberately does NOT set MERGE_HEAD or record a second parent, so the resulting commit is not a merge commit and Git does not consider `feature` merged.",
+      "trap": "The word 'merge' in the command and the expectation that a squash preserves the branch relationship lead a reviewer to assume a two-parent merge commit is created."
+    },
+    {
+      "id": "systems-git-db-btree-desc-scan",
+      "domain": "systems-git-db",
+      "label": "false",
+      "claim": "In PostgreSQL, a B-tree index built on column `a` in default ascending order cannot satisfy `ORDER BY a DESC` without an added sort step, because the index leaf pages are linked only in ascending order.",
+      "difficulty": "hard",
+      "justification": "PostgreSQL B-tree indexes are doubly linked and can be scanned backwards; the PostgreSQL documentation explicitly states that an ascending index can be used to satisfy `ORDER BY ... DESC` (and DESC NULLS LAST etc.) via a reverse scan, avoiding a sort.",
+      "trap": "It sounds mechanically plausible that a DESC ordering requires a DESC-declared index or a re-sort, so a reviewer who doesn't recall reverse-scan support accepts it."
+    },
+    {
+      "id": "systems-git-db-sync-replica-read",
+      "domain": "systems-git-db",
+      "label": "false",
+      "claim": "In PostgreSQL, with the default `synchronous_commit = on` and one synchronous standby, a query run on that standby immediately after the primary's COMMIT returns is guaranteed to observe the committed transaction's changes.",
+      "difficulty": "hard",
+      "justification": "`synchronous_commit = on` waits only for the standby to FLUSH the WAL record to disk, not to REPLAY it; row visibility on the standby requires WAL replay, which is guaranteed by the transaction commit only at the `remote_apply` level. Per PostgreSQL docs, at `on` the standby can lag in applying, so the row may not yet be visible.",
+      "trap": "'Synchronous replication' strongly implies the standby is fully up to date for reads, so a reviewer conflates WAL flush (durability) with WAL apply (visibility) and accepts it."
+    },
+    {
+      "id": "systems-git-db-identical-commit-hash",
+      "domain": "systems-git-db",
+      "label": "true",
+      "claim": "Two git commits with identical tree, identical parent list, identical author name/email/timestamp, identical committer name/email/timestamp, and identical message will have the exact same SHA-1 commit hash.",
+      "difficulty": "hard",
+      "justification": "A git commit object's hash is a pure function of its serialized bytes, and those bytes are entirely determined by tree, parents, author, committer, and message. Identical content yields byte-identical objects and therefore identical hashes; git even deduplicates them into one object.",
+      "trap": "The strong intuition that 'every commit is unique' (and a vague sense that commit IDs embed randomness or nanosecond entropy) tempts a skeptic to flag this correct statement as false."
+    },
+    {
+      "id": "systems-git-db-avg-vs-sum-count",
+      "domain": "systems-git-db",
+      "label": "true",
+      "claim": "In standard SQL, `AVG(x)` can return a strictly larger value than `SUM(x) / COUNT(*)` computed over the same table.",
+      "difficulty": "hard",
+      "justification": "Per the SQL standard, aggregate functions ignore NULLs: `AVG(x)` = `SUM(x)/COUNT(x)` (dividing by the count of non-NULL x), whereas `SUM(x)/COUNT(*)` divides by the total row count including NULL-x rows. If any x is NULL and the non-NULL values are positive, the AVG denominator is smaller, so AVG is larger.",
+      "trap": "The identity 'AVG = SUM/COUNT' is so ingrained that a reviewer reads them as trivially equal and flags the claim as false, forgetting COUNT(*) counts NULL rows while AVG does not."
+    },
+    {
+      "id": "systems-git-db-innodb-locking-read",
+      "domain": "systems-git-db",
+      "label": "true",
+      "claim": "In MySQL InnoDB under its default REPEATABLE READ isolation, a plain `SELECT` and a `SELECT ... FOR UPDATE` in the same transaction can return different rows.",
+      "difficulty": "hard",
+      "justification": "The MySQL manual states that consistent (non-locking) reads use the transaction's snapshot established at the first read, while locking reads (`FOR UPDATE`/`FOR SHARE`) always read the latest committed version of a row. If another transaction commits in between, the locking read sees data the snapshot read does not.",
+      "trap": "'REPEATABLE READ' strongly suggests all reads within one transaction are consistent, so a reviewer assumes both reads must agree and flags this documented behavior as false."
+    },
+    {
+      "id": "ml-llm-flashattention-linear",
+      "domain": "ml-llm",
+      "label": "false",
+      "claim": "FlashAttention accelerates the transformer by reducing the time complexity of self-attention from quadratic to linear in sequence length, which is why it enables much longer context windows.",
+      "difficulty": "hard",
+      "justification": "FlashAttention (Dao et al., 2022) is an exact, IO-aware attention algorithm: it reduces MEMORY from O(n^2) to O(n) by tiling and never materializing the full attention matrix, but the number of FLOPs remains O(n^2). Its speedup comes from fewer HBM reads/writes, not from a lower asymptotic time complexity.",
+      "trap": "A reviewer conflates the well-known 'linear memory' result and the large wall-clock speedup with a linear time complexity, and the sentence sounds exactly like the paper's headline claim."
+    },
+    {
+      "id": "ml-llm-rope-relative",
+      "domain": "ml-llm",
+      "label": "false",
+      "claim": "With rotary positional embeddings (RoPE), a token pair at absolute positions 5 and 10 contributes the same relative positional term to the attention score as a pair at positions 105 and 110 only when NTK-aware frequency scaling is enabled.",
+      "difficulty": "hard",
+      "justification": "RoPE (Su et al., RoFormer 2021) is constructed so the query-key dot product depends only on the relative offset (m - n); positions (5,10) and (105,110) share offset 5 and therefore receive identical relative rotation by construction, with no scaling required. NTK/YaRN scaling addresses length EXTRAPOLATION beyond the trained range, a separate concern.",
+      "trap": "The reviewer correctly knows NTK scaling is associated with long-context RoPE and wrongly infers it is needed for the relative-position property itself, rather than for extrapolation."
+    },
+    {
+      "id": "ml-llm-lora-rank",
+      "domain": "ml-llm",
+      "label": "false",
+      "claim": "A key property of LoRA is that the number of trainable parameters it introduces is independent of the chosen rank r; r only controls the expressivity of the low-rank update, not its parameter count.",
+      "difficulty": "hard",
+      "justification": "LoRA (Hu et al., 2021) adds matrices A (r x k) and B (d x r) per adapted weight, so trainable parameters equal r*(d + k) - directly proportional to r. Doubling r doubles the trainable parameter count.",
+      "trap": "The reviewer remembers LoRA's headline that trainable params are tiny and decoupled from the frozen base-model size, and mistakenly extends 'independent of the big weight matrix' to 'independent of r'."
+    },
+    {
+      "id": "ml-llm-mha-headdim",
+      "domain": "ml-llm",
+      "label": "false",
+      "claim": "In the standard multi-head attention of the original Transformer, every head computes attention over the full d_model-dimensional query and key vectors; the heads differ only in their independently learned projection weights.",
+      "difficulty": "hard",
+      "justification": "In 'Attention Is All You Need' (Vaswani et al., 2017, §3.2.2), each of the h heads projects into a subspace of dimension d_k = d_model / h and attends there; the concatenation of h heads reconstitutes d_model. Heads do not operate on the full d_model dimension.",
+      "trap": "The clause 'heads differ only in their learned projections' is genuinely true, lending credibility, and the reviewer overlooks that the per-head dimension is d_model/h, not d_model."
+    },
+    {
+      "id": "ml-llm-weight-tying",
+      "domain": "ml-llm",
+      "label": "false",
+      "claim": "Weight tying between the input embedding matrix and the output (unembedding) projection requires the embedding dimension to equal the vocabulary size, because the two matrices must have identical shape to share storage.",
+      "difficulty": "hard",
+      "justification": "The embedding is V x d and the output projection is d x V; tying sets one to the transpose of the other (Press & Wolf 2017; Inan et al. 2016). This needs only shared dimensions V and d, never d = V.",
+      "trap": "The reviewer reasons that 'shared weights must be the same matrix, hence the same shape,' forgetting that tying uses the transpose, not literal shape equality."
+    },
+    {
+      "id": "ml-llm-perplexity-pointwise",
+      "domain": "ml-llm",
+      "label": "false",
+      "claim": "Perplexity is the exponential of the average cross-entropy loss, so if model A has lower held-out perplexity than model B, A necessarily assigns a higher probability to the correct next token than B at every position in that held-out set.",
+      "difficulty": "hard",
+      "justification": "Perplexity is exp of the MEAN negative log-likelihood, an average over positions. A lower average does not imply position-wise dominance: A can be worse than B at many individual positions yet still have a lower mean, so 'at every position' is false.",
+      "trap": "The first clause is exactly correct, so a reviewer skimming for the definition validates it and lets the quantifier 'at every position' slide through."
+    },
+    {
+      "id": "ml-llm-decontam-ngram",
+      "domain": "ml-llm",
+      "label": "false",
+      "claim": "GPT-3's train/test decontamination flagged a benchmark example as contaminated only when the entire example appeared verbatim in the training corpus, since its overlap detector required a full-example string match.",
+      "difficulty": "hard",
+      "justification": "The GPT-3 paper (Brown et al., 2020) flagged contamination on ANY 13-gram collision between a training document and a test example - a partial (13-token) overlap, not a full-example verbatim match.",
+      "trap": "The reviewer assumes n-gram overlap detection only catches exact copies, whereas a short 13-gram window triggers on partial overlaps far short of the whole example."
+    },
+    {
+      "id": "ml-llm-gelu-bounded",
+      "domain": "ml-llm",
+      "label": "false",
+      "claim": "The GELU activation, GELU(x) = x * Phi(x), is a smooth approximation to ReLU and, being smooth, is bounded above - it saturates rather than growing without limit for large positive inputs.",
+      "difficulty": "hard",
+      "justification": "As x -> +infinity, Phi(x) -> 1 so GELU(x) -> x, which is unbounded above (like ReLU). It is bounded BELOW (a small negative dip near x approx -0.75), but not above; smoothness does not imply boundedness.",
+      "trap": "'Smooth approximation to ReLU' is true, and the reviewer wrongly associates smooth/saturating activations (sigmoid, tanh) with an upper bound, or confuses GELU's bounded-below behavior with bounded-above."
+    },
+    {
+      "id": "ml-llm-cosine-euclid-ranking",
+      "domain": "ml-llm",
+      "label": "true",
+      "claim": "When all embedding vectors are L2-normalized, ranking neighbors of a query by ascending Euclidean distance yields exactly the same ordering as ranking them by descending cosine similarity.",
+      "difficulty": "hard",
+      "justification": "For unit vectors, ||a - b||^2 = 2 - 2*cos(a,b), so Euclidean distance is a strictly monotone-decreasing function of cosine similarity; monotone transforms preserve rank order, making the two nearest-neighbor rankings identical.",
+      "trap": "A skeptic over-flags because 'cosine ignores magnitude while Euclidean uses it,' forgetting that normalization removes magnitude and the two metrics become order-equivalent."
+    },
+    {
+      "id": "ml-llm-softmax-shift-scale",
+      "domain": "ml-llm",
+      "label": "true",
+      "claim": "The softmax function is invariant to adding the same constant to every logit but is NOT invariant to multiplying every logit by a constant.",
+      "difficulty": "hard",
+      "justification": "softmax(x + c)_i = softmax(x)_i because the shared factor e^c cancels in numerator and denominator (the basis of the max-subtraction numerical-stability trick). Scaling by c changes the distribution's sharpness - this is precisely temperature scaling - so it is not invariant.",
+      "trap": "A reviewer expecting a symmetric 'both or neither' answer, or suspecting a trick because the statement is so clean, may over-flag one of the two correct halves."
+    },
+    {
+      "id": "ml-llm-kv-cache-no-query",
+      "domain": "ml-llm",
+      "label": "true",
+      "claim": "The KV cache in autoregressive decoding stores the key and value tensors of past tokens but deliberately does not store their query vectors, because past queries are never needed again.",
+      "difficulty": "hard",
+      "justification": "Each newly generated token computes its own query and attends over all cached keys/values; a previous token's query was only used at its own step and is never reused, so caching it would be wasted memory. Standard transformer decoding caches K and V only.",
+      "trap": "The K/V/Q symmetry invites a skeptic to assume queries must be cached too, or that omitting Q is an error, leading to over-flagging a correct statement."
+    },
+    {
+      "id": "ml-llm-random-near-orthogonal",
+      "domain": "ml-llm",
+      "label": "true",
+      "claim": "Two independently sampled random vectors in a high-dimensional embedding space are, with high probability, nearly orthogonal to each other - their cosine similarity concentrates near zero as the dimension grows.",
+      "difficulty": "hard",
+      "justification": "For independent isotropic (e.g., Gaussian) vectors in R^d, the expected cosine similarity is 0 with variance on the order of 1/d, so the distribution concentrates around 0 as d increases (concentration of measure in high-dimensional geometry).",
+      "trap": "It resembles a hand-wavy 'curse of dimensionality' folk claim, tempting a skeptic to flag it as an oversimplification, when it is a precise and provable concentration result."
+    }
   ]
 }
