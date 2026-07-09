@@ -1,5 +1,9 @@
 # Drop-in workflow: run the refute panel on every PR's diff and comment the kill-shots.
 # Requires a repo secret OPENROUTER_API_KEY (Settings → Secrets → Actions).
+#
+# NON-BLOCKING by default: on the current eval the panel over-flags (~30% false-alarm
+# rate on adversarially-baited sound claims), so it comments instead of failing the
+# check. Flip REFUTE_BLOCKING to 'true' once you trust its precision on your repo.
 name: refute
 
 on:
@@ -8,6 +12,9 @@ on:
 permissions:
   contents: read
   pull-requests: write
+
+env:
+  REFUTE_BLOCKING: 'false'
 
 jobs:
   refute:
@@ -22,7 +29,7 @@ jobs:
           node-version: '20'
 
       - name: Install refute
-        run: npm install -g @dr-inker/refute@^0.1
+        run: npm install -g @dr-inker/refute@^0.2
 
       - name: Run the panel on the PR diff
         id: panel
@@ -31,6 +38,13 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
           # REFUTE_MODEL: anthropic/claude-sonnet-4.6
         run: |
+          # Fork PRs don't receive secrets — skip visibly rather than fail every external PR.
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::warning::refute: OPENROUTER_API_KEY unavailable (fork PR?) — skipping the panel."
+            echo "code=0" >> "$GITHUB_OUTPUT"
+            echo "[]" > refute.json
+            exit 0
+          fi
           # BASE_REF via env (never interpolate ${{ }} straight into a shell command)
           git diff "origin/${BASE_REF}...HEAD" > pr.diff
           set +e
@@ -60,8 +74,8 @@ jobs:
             const issue_number = context.payload.pull_request.number;
             await github.rest.issues.createComment({ owner, repo, issue_number, body });
 
-      - name: Fail if refuted
-        if: steps.panel.outputs.code == '1'
+      - name: Fail if refuted (opt-in — set REFUTE_BLOCKING to 'true' above)
+        if: env.REFUTE_BLOCKING == 'true' && steps.panel.outputs.code == '1'
         run: |
           echo "::error::refute panel refuted part of this PR — see the comment."
           exit 1

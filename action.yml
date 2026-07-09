@@ -17,15 +17,19 @@ inputs:
     required: false
     default: 'anthropic/claude-sonnet-4.6'
   fail-on-refuted:
-    description: 'Fail the check (non-zero exit) when the panel refutes.'
+    description: >-
+      Fail the check (non-zero exit) when the panel refutes. Default FALSE: on the current
+      eval the panel over-flags sound targets (~30% false-alarm rate on adversarial bait),
+      so it ships as a commenting reviewer — opt into blocking once you trust its precision
+      on your repo.
     required: false
-    default: 'true'
+    default: 'false'
 
 runs:
   using: 'composite'
   steps:
     - shell: bash
-      run: npm install -g @dr-inker/refute@^0.1
+      run: npm install -g @dr-inker/refute@^0.2
     - shell: bash
       env:
         OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
@@ -34,6 +38,20 @@ runs:
         REFUTERS: ${{ inputs.refuters }}
         FAIL: ${{ inputs.fail-on-refuted }}
       run: |
+        # Fork PRs don't receive secrets: skip with a visible warning instead of failing
+        # every external contribution with exit 2.
+        if [ -z "$OPENROUTER_API_KEY" ]; then
+          echo "::warning::refute: no API key available (fork PRs don't receive secrets) — skipping the panel."
+          exit 0
+        fi
+
+        # Make the base ref + merge-base available even under checkout's default
+        # fetch-depth: 1 (a three-dot diff needs the merge-base commit locally).
+        git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+        if ! git merge-base "origin/${BASE_REF}" HEAD >/dev/null 2>&1; then
+          git fetch --unshallow --no-tags origin || git fetch --deepen=1000 --no-tags origin
+        fi
+
         git diff "origin/${BASE_REF}...HEAD" > pr.diff
         flags=(--pr pr.diff -n "${REFUTERS}")
         if [ "$FAIL" != "true" ]; then flags+=(--no-fail); fi
