@@ -44,6 +44,19 @@ describe('cli exit codes', () => {
   });
 });
 
+describe('cli provider env routing', () => {
+  it('honors REFUTE_API_KEY + REFUTE_BASE_URL (full panel drive: dead endpoint → all error → quorum fails → inconclusive, exit 2)', async () => {
+    const r = await runCli(['--json', 'water is wet'], {
+      REFUTE_API_KEY: 'k',
+      REFUTE_BASE_URL: 'http://127.0.0.1:9', // discard port: connection refused, no network leaves the box
+    });
+    expect(r.code).toBe(2);
+    const results = JSON.parse(r.stdout);
+    expect(results[0].outcome).toBe('inconclusive');
+    expect(results[0].verdicts.every((v: { error?: string }) => v.error)).toBe(true);
+  });
+});
+
 describe('cli --pr diff filtering', () => {
   it('reports excluded lockfiles on stderr (target prep runs before the key check → no network)', async () => {
     const { mkdtempSync, writeFileSync } = await import('node:fs');

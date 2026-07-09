@@ -21,6 +21,6 @@ export { mapWithConcurrency } from './concurrency.js';
 
 export type { LLMClient, LLMRequest } from './llm/client.js';
 export { OpenRouterClient } from './llm/openrouter.js';
-export type { OpenRouterOptions } from './llm/openrouter.js';
+export type { OpenRouterOptions, LLMUsage } from './llm/openrouter.js';
 export { MockClient, scriptedVerdicts } from './llm/mock.js';
 export type { MockResponder } from './llm/mock.js';

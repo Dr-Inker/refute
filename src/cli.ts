@@ -105,7 +105,12 @@ async function main(): Promise<void> {
 
   let client;
   try {
-    client = new OpenRouterClient();
+    // REFUTE_API_KEY + REFUTE_BASE_URL drive any OpenAI-compatible provider
+    // (Gemini, Anthropic compat, local models) without an OpenRouter account.
+    client = new OpenRouterClient({
+      apiKey: process.env.REFUTE_API_KEY ?? process.env.OPENROUTER_API_KEY,
+      baseUrl: process.env.REFUTE_BASE_URL,
+    });
   } catch (e) {
     // a missing key means the panel could not run: exit 2, never 1 ("refuted").
     program.error((e as Error).message, { exitCode: 2 });
