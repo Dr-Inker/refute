@@ -16,6 +16,7 @@ interface CliOpts {
   refuters: string;
   lenses?: string;
   model: string;
+  models?: string;
   threshold?: string;
   concurrency: string;
   pr?: string;
@@ -43,6 +44,7 @@ async function main(): Promise<void> {
     .option('-n, --refuters <n>', 'number of refuters when no explicit --lenses', String(DEFAULT_REFUTERS))
     .option('--lenses <ids>', 'comma-separated lens ids (correctness,evidence,edgecases,security,consistency,feasibility)')
     .option('-m, --model <model>', 'OpenRouter model id', DEFAULT_MODEL)
+    .option('--models <ids>', 'comma-separated model ids — refuters round-robin across them (real diversity: different models, not just different lenses)')
     .option('--threshold <n>', 'votes needed to declare refuted (default: majority)')
     .option('-c, --concurrency <n>', 'max concurrent LLM calls', '5')
     .option('--pr <file>', 'review a PR/diff file ("-" for stdin)')
@@ -92,6 +94,10 @@ async function main(): Promise<void> {
   const config: RefuteConfig = {
     lenses,
     model: opts.model,
+    models: opts.models
+      ?.split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
     threshold: opts.threshold ? parseInt(opts.threshold, 10) : undefined,
     skepticPrior: opts.skepticPrior,
     concurrency: parseInt(opts.concurrency, 10) || 5,

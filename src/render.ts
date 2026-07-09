@@ -31,14 +31,18 @@ export function renderResult(r: PanelResult, useColor: boolean): string {
   if (r.killShot) {
     lines.push(`  ${c.red}↳ kill shot:${c.reset} ${r.killShot}`);
   }
+  // name each verdict's model only when the panel is heterogeneous — who-said-what matters there.
+  const multiModel = new Set(r.verdicts.map((v) => v.model).filter(Boolean)).size > 1;
+  const tag = (v: { model?: string }) =>
+    multiModel && v.model ? ` ${c.dim}@${v.model.split('/').pop()}${c.reset}` : '';
   for (const v of r.verdicts) {
     if (v.error) {
-      lines.push(`  ${c.yellow}•${c.reset} ${c.dim}${v.lensName}: error — ${v.error}${c.reset}`);
+      lines.push(`  ${c.yellow}•${c.reset} ${c.dim}${v.lensName}${c.reset}${tag(v)}${c.dim}: error — ${v.error}${c.reset}`);
       continue;
     }
     const mark = v.refuted ? `${c.red}refuted${c.reset}` : `${c.green}holds${c.reset}`;
     lines.push(
-      `  ${c.cyan}•${c.reset} ${v.lensName} ${c.dim}[${mark}${c.dim} ${v.confidence.toFixed(2)}]${c.reset} ${dim1(v.reasoning, c)}`,
+      `  ${c.cyan}•${c.reset} ${v.lensName}${tag(v)} ${c.dim}[${mark}${c.dim} ${v.confidence.toFixed(2)}]${c.reset} ${dim1(v.reasoning, c)}`,
     );
   }
   return lines.join('\n');

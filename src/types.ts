@@ -39,6 +39,8 @@ export interface RefuterVerdict {
   reasoning: string;
   /** The single strongest concrete objection, when refuted. */
   killShot?: string;
+  /** The model that produced (or failed to produce) this verdict. */
+  model?: string;
   /** Set when the call errored or could not be parsed (vote is excluded). */
   error?: string;
 }
@@ -67,6 +69,12 @@ export interface RefuteConfig {
   lenses: Lens[];
   /** provider model id. */
   model: string;
+  /**
+   * Optional heterogeneous panel: refuter i runs on models[i % models.length], overriding
+   * `model`. Lens diversity is not model diversity — a single model's blind spots are
+   * correlated across all its refuters; mixing models is the defense.
+   */
+  models?: string[];
   /** votes needed to declare refuted; default = majority of valid votes. */
   threshold?: number;
   /** when uncertain, lean refuted. default true. */

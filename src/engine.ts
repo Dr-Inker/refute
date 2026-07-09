@@ -14,14 +14,16 @@ export async function runPanel(
   target: Target,
   config: RefuteConfig,
 ): Promise<PanelResult> {
+  const models = config.models?.filter((m) => m.length > 0);
   const verdicts: RefuterVerdict[] = await mapWithConcurrency(
     config.lenses,
     config.concurrency,
-    async (lens) => {
+    async (lens, i) => {
+      const model = models && models.length > 0 ? models[i % models.length]! : config.model;
       const { system, user } = buildRefuterPrompt(target, lens, config.skepticPrior);
       try {
-        const raw = await client.complete({ system, user, model: config.model });
-        return parseVerdict(raw, lens);
+        const raw = await client.complete({ system, user, model });
+        return { ...parseVerdict(raw, lens), model };
       } catch (e) {
         return {
           lens: lens.id,
@@ -30,6 +32,7 @@ export async function runPanel(
           refuted: false,
           confidence: 0,
           reasoning: '',
+          model,
           error: (e as Error).message,
         };
       }

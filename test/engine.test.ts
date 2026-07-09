@@ -55,4 +55,23 @@ describe('runPanel', () => {
     await runPanel(client, claimTarget('x'), cfg(1, { model: 'anthropic/claude-sonnet-4.6' }));
     expect(client.calls[0]!.model).toBe('anthropic/claude-sonnet-4.6');
   });
+
+  it('round-robins refuters across `models` and stamps each verdict with its model', async () => {
+    // Lens diversity is not model diversity: a heterogeneous panel is the defense
+    // against one model's correlated blind spots.
+    const client = new MockClient(scriptedVerdicts([{ refuted: false, confidence: 0.5 }]));
+    const r = await runPanel(client, claimTarget('x'), cfg(3, { models: ['m-a', 'm-b'] }));
+    expect(client.calls.map((c) => c.model)).toEqual(['m-a', 'm-b', 'm-a']);
+    expect(r.verdicts.map((v) => v.model)).toEqual(['m-a', 'm-b', 'm-a']);
+  });
+
+  it('stamps the model on error verdicts too (auditability of which model failed)', async () => {
+    const client = new MockClient((req) => {
+      if (req.model === 'm-b') throw new Error('down');
+      return JSON.stringify({ severity: 'none', refuted: false, confidence: 0.5, reasoning: 'r', killShot: '' });
+    });
+    const r = await runPanel(client, claimTarget('x'), cfg(2, { models: ['m-a', 'm-b'] }));
+    const errored = r.verdicts.find((v) => v.error);
+    expect(errored?.model).toBe('m-b');
+  });
 });
