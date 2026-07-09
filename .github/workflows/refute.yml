@@ -29,7 +29,7 @@ jobs:
           node-version: '20'
 
       - name: Install refute
-        run: npm install -g @dr-inker/refute@^0.2
+        run: npm install -g @dr_inker/refute@^0.2
 
       - name: Run the panel on the PR diff
         id: panel

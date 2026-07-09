@@ -29,7 +29,7 @@ runs:
   using: 'composite'
   steps:
     - shell: bash
-      run: npm install -g @dr-inker/refute@^0.2
+      run: npm install -g @dr_inker/refute@^0.2
     - shell: bash
       env:
         OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}

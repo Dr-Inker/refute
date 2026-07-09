@@ -45,7 +45,7 @@ fatal/major refute) governs the vote either way. The eval showed why: an actual 
 prior over-flags sound claims (100% false-alarm rate in v1 before severity gating).
 
 ## Interfaces
-- **Library:** `import { runPanel, claimTarget, OpenRouterClient, LENSES } from '@dr-inker/refute'`.
+- **Library:** `import { runPanel, claimTarget, OpenRouterClient, LENSES } from '@dr_inker/refute'`.
 - **CLI:** `refute "<claim>"`, `refute --pr <file|->`, `refute --findings <file.json>`.
   - flags: `-n/--refuters` (capped at the 6-lens catalog — duplicate lenses would double-count
     a vote), `--lenses a,b`, `-m/--model`, `--models a,b,c` (heterogeneous panel: refuters

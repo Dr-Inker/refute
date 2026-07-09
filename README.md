@@ -9,7 +9,7 @@ It's the opposite of an agreeable assistant. Most LLM tooling is built to help, 
 the one concrete reason you're wrong.
 
 ```bash
-npx @dr-inker/refute "Our backtest uses each day's closing price to decide that day's trade, so it has no lookahead bias."
+npx @dr_inker/refute "Our backtest uses each day's closing price to decide that day's trade, so it has no lookahead bias."
 ```
 ```
 ✗ REFUTED  Our backtest uses each day's closing price to decide that…  (4/5 refuted · score 0.78)
@@ -116,7 +116,7 @@ quietly pass or fail your build on one refuter's say-so.
 ## Install & use
 
 ```bash
-npm install -g @dr-inker/refute      # or: npx @dr-inker/refute …
+npm install -g @dr_inker/refute      # or: npx @dr_inker/refute …
 export OPENROUTER_API_KEY=sk-or-...   # https://openrouter.ai/keys
 ```
 
@@ -154,7 +154,7 @@ refute "…" --json                     # machine-readable output
 ## As a library
 
 ```ts
-import { runPanel, claimTarget, pickLenses, OpenRouterClient } from '@dr-inker/refute';
+import { runPanel, claimTarget, pickLenses, OpenRouterClient } from '@dr_inker/refute';
 
 const client = new OpenRouterClient(); // reads OPENROUTER_API_KEY
 const result = await runPanel(client, claimTarget('All prime numbers are odd.'), {
