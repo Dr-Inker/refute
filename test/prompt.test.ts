@@ -42,13 +42,19 @@ describe('extractJson', () => {
 });
 
 describe('parseVerdict', () => {
-  it('clamps confidence and derives a fatal severity when none is given', () => {
+  it('clamps confidence and derives at most MAJOR when severity is omitted', () => {
+    // A model too sloppy to report severity must never trip the fatal-override.
     const v = parseVerdict('{"refuted":true,"confidence":5,"reasoning":"r","killShot":"k"}', LENSES.security!);
     expect(v.confidence).toBe(1);
-    expect(v.severity).toBe('fatal');
+    expect(v.severity).toBe('major');
     expect(v.refuted).toBe(true);
     expect(v.killShot).toBe('k');
     expect(v.lens).toBe('security');
+  });
+
+  it('never derives fatal from the refuted hint, regardless of confidence', () => {
+    const v = parseVerdict('{"refuted":true,"confidence":0.95,"reasoning":"r","killShot":"k"}', LENSES.security!);
+    expect(v.severity).toBe('major');
   });
 
   it('treats a minor severity as NOT a refutation even if refuted=true', () => {

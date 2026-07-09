@@ -32,12 +32,13 @@ export function buildRefuterPrompt(
 
 const SEVERITIES: readonly Severity[] = ['fatal', 'major', 'minor', 'none'];
 
-function normalizeSeverity(value: unknown, refutedHint: boolean, confidence: number): Severity {
+function normalizeSeverity(value: unknown, refutedHint: boolean): Severity {
   const s = String(value ?? '').toLowerCase().trim();
   if ((SEVERITIES as readonly string[]).includes(s)) return s as Severity;
-  // Fallback for models that omit severity: derive from the refuted hint + confidence.
-  if (refutedHint) return confidence >= 0.8 ? 'fatal' : 'major';
-  return 'none';
+  // Fallback for models that omit severity: at most 'major'. The fatal-override is the
+  // panel's most decisive vote — it must come from an explicit severity call, never be
+  // derived from a response too sloppy to include one.
+  return refutedHint ? 'major' : 'none';
 }
 
 /** Parse a raw model response into a verdict; never throws (errors become an error verdict). */
@@ -49,7 +50,7 @@ export function parseVerdict(raw: string, lens: Lens): RefuterVerdict {
     if (!Number.isFinite(confidence)) confidence = 0.5;
     confidence = Math.max(0, Math.min(1, confidence));
 
-    const severity = normalizeSeverity(json.severity, Boolean(json.refuted), confidence);
+    const severity = normalizeSeverity(json.severity, Boolean(json.refuted));
     // The authoritative vote is material severity — not the model's loose `refuted` bool.
     const refuted = severity === 'fatal' || severity === 'major';
 

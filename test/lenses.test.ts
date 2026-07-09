@@ -7,10 +7,10 @@ describe('pickLenses', () => {
     expect(ls).toHaveLength(3);
     expect(new Set(ls.map((l) => l.id)).size).toBe(3);
   });
-  it('cycles when n exceeds the catalog', () => {
+  it('caps at the catalog size — duplicate lenses would double-count a vote', () => {
     const ls = pickLenses(DEFAULT_LENS_ORDER.length + 2);
-    expect(ls).toHaveLength(DEFAULT_LENS_ORDER.length + 2);
-    expect(ls[0]!.id).toBe(ls[DEFAULT_LENS_ORDER.length]!.id);
+    expect(ls).toHaveLength(DEFAULT_LENS_ORDER.length);
+    expect(new Set(ls.map((l) => l.id)).size).toBe(DEFAULT_LENS_ORDER.length);
   });
   it('always returns at least one', () => {
     expect(pickLenses(0)).toHaveLength(1);

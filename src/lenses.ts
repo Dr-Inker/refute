@@ -50,15 +50,13 @@ export const DEFAULT_LENS_ORDER = [
   'feasibility',
 ];
 
-/** Pick n lenses, distinct first, cycling if n exceeds the catalog. */
+/**
+ * Pick n distinct lenses, capped at the catalog size. No cycling: a duplicated lens is
+ * a near-duplicate call (same model, same prompt) whose vote double-counts one angle.
+ */
 export function pickLenses(n: number): Lens[] {
-  const count = Math.max(1, Math.floor(n));
-  const out: Lens[] = [];
-  for (let i = 0; i < count; i++) {
-    const id = DEFAULT_LENS_ORDER[i % DEFAULT_LENS_ORDER.length]!;
-    out.push(LENSES[id]!);
-  }
-  return out;
+  const count = Math.min(Math.max(1, Math.floor(n)), DEFAULT_LENS_ORDER.length);
+  return DEFAULT_LENS_ORDER.slice(0, count).map((id) => LENSES[id]!);
 }
 
 /** Resolve a comma/space separated list of lens ids into Lens objects. */

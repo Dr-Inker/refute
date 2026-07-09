@@ -62,6 +62,44 @@ describe('aggregate', () => {
     expect(r.outcome).toBe('refuted');
   });
 
+  it('falls back to majority when given a threshold below 1 (0 must not refute everything)', () => {
+    const votes = [
+      v({ refuted: true, severity: 'major', confidence: 0.6, killShot: 'a' }),
+      v({ refuted: false }),
+      v({ refuted: false }),
+      v({ refuted: false }),
+      v({ refuted: false }),
+    ];
+    expect(aggregate(target, votes, 5, 0).outcome).toBe('survived');
+    expect(aggregate(target, votes, 5, -3).outcome).toBe('survived');
+  });
+
+  it('is inconclusive when valid votes fall below a quorum of the dispatched panel', () => {
+    // 4 of 5 refuters errored — the lone survivor must not decide the verdict alone.
+    const refutedLoner = aggregate(target, [
+      v({ refuted: true, severity: 'major', confidence: 0.9, killShot: 'a' }),
+      v({ error: 'boom' }), v({ error: 'boom' }), v({ error: 'boom' }), v({ error: 'boom' }),
+    ], 5);
+    expect(refutedLoner.outcome).toBe('inconclusive');
+
+    const survivingLoner = aggregate(target, [
+      v({ refuted: false }),
+      v({ error: 'boom' }), v({ error: 'boom' }), v({ error: 'boom' }), v({ error: 'boom' }),
+    ], 5);
+    expect(survivingLoner.outcome).toBe('inconclusive');
+  });
+
+  it('meets quorum when a majority of the dispatched panel voted', () => {
+    // 3 valid of 5 dispatched = quorum; 2/3 refuted = majority → refuted.
+    const r = aggregate(target, [
+      v({ refuted: true, severity: 'major', confidence: 0.7, killShot: 'a' }),
+      v({ refuted: true, severity: 'major', confidence: 0.7, killShot: 'b' }),
+      v({ refuted: false }),
+      v({ error: 'boom' }), v({ error: 'boom' }),
+    ], 5);
+    expect(r.outcome).toBe('refuted');
+  });
+
   it('falls back to majority when given a NaN threshold (bad CLI input)', () => {
     const r = aggregate(target, [
       v({ refuted: true, severity: 'major', confidence: 0.6, killShot: 'a' }),

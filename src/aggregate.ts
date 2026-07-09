@@ -16,8 +16,12 @@ export function aggregate(
   const validVotes = valid.length;
 
   // default threshold: a simple majority of the valid votes.
-  // guard against NaN/undefined (e.g. a non-numeric --threshold) so the majority path never silently breaks.
-  const thr = Number.isFinite(threshold) ? (threshold as number) : Math.floor(validVotes / 2) + 1;
+  // guard against NaN/undefined/values below 1 (e.g. a bad --threshold) so the majority
+  // path never silently breaks — a threshold of 0 would refute everything.
+  const thr =
+    Number.isFinite(threshold) && (threshold as number) >= 1
+      ? (threshold as number)
+      : Math.floor(validVotes / 2) + 1;
 
   // confidence-weighted score: average over valid verdicts of (refuted ? confidence : 0).
   const score =
@@ -31,8 +35,13 @@ export function aggregate(
   // nitpicks across lenses don't sink a sound claim.
   const fatalHits = valid.filter((v) => v.severity === 'fatal' && v.confidence >= 0.6).length;
 
+  // Quorum: a majority of the DISPATCHED panel must have voted for any verdict to stand.
+  // Without it, 4 errors out of 5 leave one refuter deciding alone — jumpy either way.
+  // Below quorum the honest outcome is inconclusive (exit 2: loud, never a silent pass).
+  const quorum = Math.floor(total / 2) + 1;
+
   let outcome: Outcome;
-  if (validVotes === 0) outcome = 'inconclusive';
+  if (validVotes < quorum) outcome = 'inconclusive';
   else if (fatalHits >= 1 || refutedVotes >= thr) outcome = 'refuted';
   else outcome = 'survived';
 

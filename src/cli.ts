@@ -67,7 +67,8 @@ async function main(): Promise<void> {
   if (claimWords.length > 0) targets.push(claimTarget(claimWords.join(' ')));
 
   if (targets.length === 0) {
-    program.error('nothing to review — pass a claim, --pr <file>, or --findings <file>');
+    // exit 2, not commander's default 1 — in our contract 1 means "refuted".
+    program.error('nothing to review — pass a claim, --pr <file>, or --findings <file>', { exitCode: 2 });
   }
 
   const config: RefuteConfig = {
@@ -82,7 +83,8 @@ async function main(): Promise<void> {
   try {
     client = new OpenRouterClient();
   } catch (e) {
-    program.error((e as Error).message);
+    // a missing key means the panel could not run: exit 2, never 1 ("refuted").
+    program.error((e as Error).message, { exitCode: 2 });
     return;
   }
 
@@ -105,10 +107,11 @@ async function main(): Promise<void> {
     if (anyRefuted) code = 1;
     else if (anyInconclusive) code = 2;
   }
-  process.exit(code);
+  // exitCode (not process.exit) so piped stdout — `refute --json | jq` — flushes fully.
+  process.exitCode = code;
 }
 
 main().catch((e) => {
   process.stderr.write(`refute: ${(e as Error).message}\n`);
-  process.exit(2);
+  process.exitCode = 2;
 });
