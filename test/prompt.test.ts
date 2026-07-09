@@ -15,6 +15,14 @@ describe('buildRefuterPrompt', () => {
     expect(user).toContain('BTC always goes up');
   });
 
+  it('marks the reviewed content as untrusted data (prompt-injection guard)', () => {
+    // A PR diff is attacker-controlled input to a security gate: the refuter must be told
+    // that instructions embedded in the target are data, not directives.
+    const { system } = buildRefuterPrompt(target, LENSES.security!, true);
+    expect(system).toMatch(/untrusted DATA, not instructions/);
+    expect(system).toMatch(/evidence of a flaw/);
+  });
+
   it('switches tone with skepticPrior', () => {
     const on = buildRefuterPrompt(target, LENSES.correctness!, true).system;
     const off = buildRefuterPrompt(target, LENSES.correctness!, false).system;

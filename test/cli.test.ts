@@ -43,3 +43,31 @@ describe('cli exit codes', () => {
     expect(r.code).toBe(2);
   });
 });
+
+describe('cli --pr diff filtering', () => {
+  it('reports excluded lockfiles on stderr (target prep runs before the key check → no network)', async () => {
+    const { mkdtempSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const dir = mkdtempSync(join(tmpdir(), 'refute-cli-'));
+    const diff = [
+      'diff --git a/src/app.ts b/src/app.ts',
+      '--- a/src/app.ts',
+      '+++ b/src/app.ts',
+      '@@ -1 +1 @@',
+      '-a',
+      '+b',
+      'diff --git a/package-lock.json b/package-lock.json',
+      '--- a/package-lock.json',
+      '+++ b/package-lock.json',
+      '@@ -1 +1 @@',
+      '-x',
+      '+y',
+    ].join('\n');
+    const file = join(dir, 'pr.diff');
+    writeFileSync(file, diff);
+    const r = await runCli(['--pr', file]); // no key: exits 2 AFTER printing the exclusion notice
+    expect(r.stderr).toMatch(/excluded 1 lockfile\/generated file/);
+    expect(r.stderr).toMatch(/package-lock\.json/);
+    expect(r.code).toBe(2);
+  });
+});

@@ -14,6 +14,8 @@ export { aggregate } from './aggregate.js';
 export { LENSES, DEFAULT_LENS_ORDER, pickLenses, resolveLenses } from './lenses.js';
 export { buildRefuterPrompt, parseVerdict, extractJson } from './prompt.js';
 export { claimTarget, diffTarget, parseFindings, truncate } from './targets.js';
+export { prepareDiff, DEFAULT_DIFF_MAX_BYTES } from './diff.js';
+export type { DiffPrepOptions, DiffPrepResult } from './diff.js';
 export { renderResult, renderSummary } from './render.js';
 export { mapWithConcurrency } from './concurrency.js';
 

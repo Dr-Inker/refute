@@ -5,6 +5,7 @@ import { OpenRouterClient } from './llm/openrouter.js';
 import { runPanels } from './engine.js';
 import { pickLenses, resolveLenses } from './lenses.js';
 import { claimTarget, diffTarget, parseFindings } from './targets.js';
+import { prepareDiff, DEFAULT_DIFF_MAX_BYTES } from './diff.js';
 import { renderResult, renderSummary } from './render.js';
 import type { RefuteConfig, Target } from './types.js';
 
@@ -19,6 +20,7 @@ interface CliOpts {
   concurrency: string;
   pr?: string;
   findings?: string;
+  maxDiffBytes: string;
   skepticPrior: boolean;
   json: boolean;
   fail: boolean;
@@ -44,6 +46,7 @@ async function main(): Promise<void> {
     .option('--threshold <n>', 'votes needed to declare refuted (default: majority)')
     .option('-c, --concurrency <n>', 'max concurrent LLM calls', '5')
     .option('--pr <file>', 'review a PR/diff file ("-" for stdin)')
+    .option('--max-diff-bytes <n>', 'byte budget for --pr diffs (truncated on file boundaries)', String(DEFAULT_DIFF_MAX_BYTES))
     .option('--findings <file>', 'review a findings file (JSON array/object or one claim per line)')
     .option('--no-skeptic-prior', 'do not lean refuted when uncertain')
     .option('--json', 'output machine-readable JSON', false)
@@ -62,7 +65,22 @@ async function main(): Promise<void> {
 
   // resolve targets
   const targets: Target[] = [];
-  if (opts.pr) targets.push(diffTarget(readSource(opts.pr), opts.pr === '-' ? 'stdin diff' : opts.pr));
+  if (opts.pr) {
+    const prep = prepareDiff(readSource(opts.pr), {
+      maxBytes: parseInt(opts.maxDiffBytes, 10) || DEFAULT_DIFF_MAX_BYTES,
+    });
+    if (prep.droppedFiles.length > 0) {
+      process.stderr.write(
+        `refute: excluded ${prep.droppedFiles.length} lockfile/generated file(s) from the diff: ${prep.droppedFiles.join(', ')}\n`,
+      );
+    }
+    if (prep.truncated) {
+      process.stderr.write(
+        'refute: diff truncated to fit --max-diff-bytes — omitted files are NOT reviewed\n',
+      );
+    }
+    targets.push(diffTarget(prep.diff, opts.pr === '-' ? 'stdin diff' : opts.pr));
+  }
   if (opts.findings) targets.push(...parseFindings(readSource(opts.findings)));
   if (claimWords.length > 0) targets.push(claimTarget(claimWords.join(' ')));
 
